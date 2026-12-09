@@ -5,8 +5,8 @@ export type Tool = {
   icon: string // official app icon in public/img/tools/ (square, 128px)
 }
 
-// The first 6 appear in the HELLO block; all appear in the Skills section.
-// Icons were taken from each product's official website.
+// The first 9 appear in the HELLO block (3 × 3); all appear in the Skills section.
+// Icons come from each product's official website or brand mark.
 export const tools: Tool[] = [
   { name: 'Notion', icon: '/img/tools/notion.webp' },
   { name: 'Claude Code', icon: '/img/tools/claude.webp' },
@@ -15,9 +15,15 @@ export const tools: Tool[] = [
   { name: 'Canva', icon: '/img/tools/canva.webp' },
   { name: 'GitHub', icon: '/img/tools/github.svg' },
   { name: 'Antigravity IDE', icon: '/img/tools/antigravity.webp' },
+  { name: 'Microsoft 365', icon: '/img/tools/microsoft365.webp' },
+  { name: 'Trello', icon: '/img/tools/trello.svg' },
   { name: 'Draw.io', icon: '/img/tools/drawio.webp' },
   { name: 'CapCut', icon: '/img/tools/capcut.webp' },
   { name: 'ChatGPT · Codex', icon: '/img/tools/chatgpt.webp' },
+  { name: 'Visual Paradigm Online', icon: '/img/tools/visualparadigm.webp' },
+  { name: 'Supabase', icon: '/img/tools/supabase.svg' },
+  { name: 'Vercel', icon: '/img/tools/vercel.svg' },
+  { name: 'Google Flow (Veo)', icon: '/img/tools/flow.webp' },
 ]
 
 export const hardSkills = [

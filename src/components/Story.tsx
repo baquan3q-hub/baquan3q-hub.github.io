@@ -10,6 +10,10 @@ import ToolTile from './ToolTile'
 import TypeHeading from './TypeHeading'
 import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
 
+/** '**word**' in data text renders bold. */
+const rich = (text: string) =>
+  text.split(/\*\*(.+?)\*\*/).map((part, k) => (k % 2 ? <b key={k}>{part}</b> : part))
+
 const xpPhotos = experienceGroups.flatMap((g) => g.photos)
 const pileTilts = [-6, 4, -3, 7, -4]
 // One cover per group; index = where that group starts in xpPhotos.
@@ -69,7 +73,7 @@ export function Experience() {
             </ul>
             <ol className="numbered">
               {x.achievements.map((a) => (
-                <li key={a}>{a}</li>
+                <li key={a}>{rich(a)}</li>
               ))}
             </ol>
             <PhotoPile />
