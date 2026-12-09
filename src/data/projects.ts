@@ -1,5 +1,5 @@
 // ✏️ Projects (from the Notion "Projects" database).
-// cover: polaroid colours. image: optional screenshot in public/img/ (e.g. '/img/smartlife.png').
+// cover: polaroid colours, used when a project has no photos. Photos live in gallery.ts (projectPhotos).
 
 export type Project = {
   short: string // name on the polaroid
@@ -15,7 +15,6 @@ export type Project = {
   link: string
   linkLabel: string
   cover: { bg: string; ink: string }
-  image?: string
 }
 
 export const projects: Project[] = [

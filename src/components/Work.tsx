@@ -1,6 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { projects, type Project } from '../data/projects'
 import { tools } from '../data/skills'
+import { projectPhotos } from '../data/gallery'
+import { useLightbox } from '../lib/lightbox'
 import ToolTile from './ToolTile'
 import TypeHeading from './TypeHeading'
 
@@ -17,17 +19,22 @@ function softBreaks(name: string) {
 }
 
 function Polaroid({ p, n, onOpen }: { p: Project; n: number; onOpen: (el: HTMLButtonElement) => void }) {
+  const cover = projectPhotos[p.short]?.[0]
   return (
     <button
       className="polaroid reveal"
       style={{ '--tilt': `${tilts[n % tilts.length]}deg` } as React.CSSProperties}
       onClick={(e) => onOpen(e.currentTarget)}
       aria-haspopup="dialog"
+      aria-label={`${p.short}: open case study`}
     >
       <span className="tape" aria-hidden="true" />
-      <span className="pol-img" style={{ background: p.cover.bg, color: p.cover.ink }}>
-        {p.image ? (
-          <img src={p.image} alt="" loading="lazy" />
+      <span
+        className={`pol-img ${cover ? 'has-photo' : ''}`}
+        style={cover ? undefined : { background: p.cover.bg, color: p.cover.ink }}
+      >
+        {cover ? (
+          <img src={cover.thumb} alt="" width={cover.w} height={cover.h} loading="lazy" decoding="async" />
         ) : (
           <>
             <span className="pol-num">{String(n + 1).padStart(2, '0')}</span>
@@ -55,6 +62,8 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
     }
   }, [])
   const projectTools = tools.filter((t) => p.tools.includes(t.name))
+  const photos = projectPhotos[p.short] ?? []
+  const openLightbox = useLightbox()
 
   return (
     <dialog
@@ -77,6 +86,22 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
           <span>{p.date}</span>
           <span>{p.role}</span>
         </p>
+
+        {photos.length > 0 && (
+          <div className="ph-strip" role="group" aria-label="Project photos">
+            {photos.map((ph, k) => (
+              <button
+                key={ph.src}
+                style={{ '--r': `${[-2, 1.5, -1, 2.5][k % 4]}deg` } as React.CSSProperties}
+                onClick={() => openLightbox(photos, k)}
+                aria-label={`View photo ${k + 1} of ${photos.length}${ph.caption ? `: ${ph.caption}` : ''}`}
+              >
+                <span className="tape" aria-hidden="true" />
+                <img src={ph.thumb} alt="" width={ph.w} height={ph.h} loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        )}
 
         <h4 className="hand-label">the problem ↓</h4>
         <p>{p.goal}</p>

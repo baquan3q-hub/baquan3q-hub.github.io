@@ -3,10 +3,45 @@ import { profile } from '../data/profile'
 import { experience } from '../data/experience'
 import { certificates, prizes, type Award } from '../data/awards'
 import { hardSkills, softSkills, tools } from '../data/skills'
+import { experienceGroups } from '../data/gallery'
+import { useLightbox } from '../lib/lightbox'
 import { tornClip } from '../lib/torn'
 import ToolTile from './ToolTile'
 import TypeHeading from './TypeHeading'
 import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
+
+const xpPhotos = experienceGroups.flatMap((g) => g.photos)
+const pileTilts = [-6, 4, -3, 7, -4]
+// One cover per group; index = where that group starts in xpPhotos.
+const covers = experienceGroups.map((g, k) => ({
+  group: g.group,
+  photo: g.photos[0],
+  index: experienceGroups.slice(0, k).reduce((sum, x) => sum + x.photos.length, 0),
+}))
+
+function PhotoPile() {
+  const open = useLightbox()
+  const more = xpPhotos.length - covers.length
+  return (
+    <div className="ph-pile" role="group" aria-label="Photos from Liberal Technology">
+      {covers.map((c, k) => (
+        <button
+          key={c.group}
+          style={{ '--r': `${pileTilts[k]}deg` } as React.CSSProperties}
+          onClick={() => open(xpPhotos, c.index)}
+          aria-label={`View ${c.group} photos`}
+        >
+          {k % 2 === 0 && <span className="tape" aria-hidden="true" />}
+          <img src={c.photo.thumb} alt="" loading="lazy" decoding="async" />
+          <span className="pile-label">{c.group}</span>
+        </button>
+      ))}
+      <button className="ph-more" onClick={() => open(xpPhotos, 0)} aria-label={`View all ${xpPhotos.length} photos`}>
+        +{more}
+      </button>
+    </div>
+  )
+}
 
 export function Experience() {
   const ed = profile.education
@@ -37,6 +72,7 @@ export function Experience() {
                 <li key={a}>{a}</li>
               ))}
             </ol>
+            <PhotoPile />
           </article>
         ))}
 
@@ -70,17 +106,36 @@ export function Experience() {
 }
 
 function Stub({ a, dark }: { a: Award; dark?: boolean }) {
-  return (
-    <article className={`stub reveal ${dark ? 'stub-dark' : ''}`}>
+  const open = useLightbox()
+  const photos = a.photos ?? []
+  const body = (
+    <>
       <div className="stub-main">
         <h3>{a.title}</h3>
         <p className="stub-by">{a.by}</p>
         <p className="stub-text">{a.text}</p>
+        {photos.length > 0 && (
+          <span className="stub-photo" aria-hidden="true">
+            <span className="stub-thumb">
+              <img src={photos[0].thumb} alt="" loading="lazy" decoding="async" />
+            </span>
+            <span className="stub-view">
+              view{photos.length > 1 ? ` ${photos.length} photos` : ''} ↗
+            </span>
+          </span>
+        )}
       </div>
       <div className="stub-side">
         <span>{a.date}</span>
       </div>
-    </article>
+    </>
+  )
+  const cls = `stub reveal ${dark ? 'stub-dark' : ''}`
+  if (!photos.length) return <article className={cls}>{body}</article>
+  return (
+    <button className={`${cls} stub-btn`} onClick={() => open(photos)} aria-label={`${a.title}: view ${photos.length > 1 ? 'photos' : 'certificate'}`}>
+      {body}
+    </button>
   )
 }
 

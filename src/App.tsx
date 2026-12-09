@@ -3,6 +3,7 @@ import PosterHeader from './components/PosterHeader'
 import HelloBlock from './components/HelloBlock'
 import MarqueeBand from './components/MarqueeBand'
 import Work from './components/Work'
+import LightboxProvider from './components/Lightbox'
 import { Awards, Contact, Experience, Footer, Skills } from './components/Story'
 
 const nav = [
@@ -46,7 +47,7 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <LightboxProvider>
       <a href="#work" className="skip-link">Skip to projects</a>
       <nav className={`mini-nav ${atTop ? 'is-hidden' : ''}`} aria-label="Sections">
         {nav.map((n) => (
@@ -66,6 +67,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </LightboxProvider>
   )
 }

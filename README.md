@@ -18,7 +18,11 @@ Mọi chữ trên trang nằm trong `src/data/`:
 - `public/img/portrait-tight.webp`: ảnh đã tách nền (PNG/WebP trong suốt), cắt sát người, dùng ở khung chọn. Ảnh luôn hiện trọn, không bị cắt.
 - `public/img/tools/`: icon thật của từng ứng dụng (lấy từ website chính thức, ô vuông 128px). Thêm công cụ mới: chép icon vào đây rồi thêm `{ name, icon }` vào `skills.ts`.
 - `public/img/face.webp`: ảnh vuông khuôn mặt, dùng trong chữ O (tự chuyển sang hiệu ứng mực).
-- **Ảnh dự án:** chép vào `public/projects/`, rồi thêm `image: '/projects/ten-anh.png'` vào dự án trong `projects.ts` (ảnh vuông là đẹp nhất). Không có ảnh thì trang tự làm bìa chữ.
+- **Ảnh dự án, kinh nghiệm, giải thưởng:** khai báo trong `src/data/gallery.ts`. Mỗi ảnh gồm 2 file WebP trong `public/img/<thư mục>/`: `ten.webp` (cạnh dài 1600px, hiện khi phóng to) và `ten-t.webp` (560px, ảnh nhỏ). Thêm ảnh: chép 2 file vào, rồi thêm `ph('<thư mục>/ten', rộng, cao, 'chú thích')` vào đúng nhóm:
+  - `projectPhotos['Tên ngắn dự án']`: ảnh đầu tiên làm bìa polaroid, cả dãy hiện trong bảng chi tiết dự án. Dự án không có ảnh thì trang tự làm bìa chữ.
+  - `experienceGroups`: các nhóm ảnh Liberal Technology (Team, Rewards, Work, Training, Moments); ảnh đầu mỗi nhóm nằm trong chồng ảnh trên thẻ kinh nghiệm.
+  - `awardPhotos`: gắn vào giải qua `photos: awardPhotos.ten` trong `awards.ts`. Giải có ảnh sẽ bấm được để xem.
+- Bấm vào ảnh nào cũng mở khung xem ảnh (Lightbox): phím ← →, vuốt trên điện thoại, Esc hoặc bấm ra ngoài để đóng.
 - **LinkedIn:** điền link vào `socials.linkedin` trong `profile.ts`; để trống thì nút LinkedIn tự ẩn.
 
 ## 2. Chạy trên máy
