@@ -1,0 +1,193 @@
+import { Fragment } from 'react'
+import { profile } from '../data/profile'
+import { experience } from '../data/experience'
+import { certificates, prizes, type Award } from '../data/awards'
+import { hardSkills, softSkills, tools } from '../data/skills'
+import { tornClip } from '../lib/torn'
+import ToolTile from './ToolTile'
+import TypeHeading from './TypeHeading'
+import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
+
+export function Experience() {
+  const ed = profile.education
+  return (
+    <section className="sec" id="experience" aria-labelledby="xp-title">
+      <TypeHeading id="xp-title" text="EXPERIENCE" />
+      <div className="xp-grid">
+        {experience.map((x) => (
+          <article key={x.company} className="paper-card reveal" style={{ '--tilt': '-1deg' } as React.CSSProperties}>
+            <span className="tape tape-l" aria-hidden="true" />
+            <span className="tape tape-r" aria-hidden="true" />
+            <header className="card-head">
+              <img src={x.logo} alt={`${x.company} logo`} width="56" height="56" />
+              <div>
+                <h3 className="h-md">{x.company}</h3>
+                <p className="muted">
+                  {x.role} · <span className="hand-red">{x.period}</span>
+                </p>
+              </div>
+            </header>
+            <ul className="stars">
+              {x.rewards.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            <ol className="numbered">
+              {x.achievements.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ol>
+          </article>
+        ))}
+
+        <article className="paper-card reveal" style={{ '--tilt': '1.5deg' } as React.CSSProperties}>
+          <span className="tape tape-c" aria-hidden="true" />
+          <header className="card-head">
+            <img src={ed.logo} alt="VNU logo" width="56" height="56" />
+            <div>
+              <h3 className="h-md">EDUCATION</h3>
+              <p className="muted">
+                {ed.years} · <span className="hand-red">GPA {ed.gpa}</span>
+              </p>
+            </div>
+          </header>
+          <p className="strong">{ed.degree}</p>
+          <p className="muted">{ed.school}</p>
+          <ul className="ticks">
+            {ed.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+          <div className="about-note">
+            {profile.about.map((a) => (
+              <p key={a}>{a}</p>
+            ))}
+          </div>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+function Stub({ a, dark }: { a: Award; dark?: boolean }) {
+  return (
+    <article className={`stub reveal ${dark ? 'stub-dark' : ''}`}>
+      <div className="stub-main">
+        <h3>{a.title}</h3>
+        <p className="stub-by">{a.by}</p>
+        <p className="stub-text">{a.text}</p>
+      </div>
+      <div className="stub-side">
+        <span>{a.date}</span>
+      </div>
+    </article>
+  )
+}
+
+export function Awards() {
+  return (
+    <section className="sec" id="awards" aria-labelledby="aw-title">
+      <TypeHeading id="aw-title" text="AWARDS" />
+      <p className="hand-note">competition prizes ✸</p>
+      <div className="stub-grid">
+        {prizes.map((a) => (
+          <Stub key={a.title} a={a} dark />
+        ))}
+      </div>
+      <p className="hand-note">courses &amp; certificates ✦</p>
+      <div className="stub-grid">
+        {certificates.map((a) => (
+          <Stub key={a.title} a={a} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Skills() {
+  return (
+    <section className="sec" id="skills" aria-labelledby="sk-title">
+      <TypeHeading id="sk-title" text="SKILLS" />
+      <div className="sk-tools">
+        {tools.map((t) => (
+          <div key={t.name} className="sk-tool">
+            <ToolTile tool={t} big />
+            <span>{t.name}</span>
+          </div>
+        ))}
+      </div>
+      <div className="sk-grid">
+        <div>
+          <p className="hand-note">hard skills ↓</p>
+          <ul className="hard">
+            {hardSkills.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="notes">
+          {softSkills.map((s, i) => (
+            <div key={s.group} className="sticky reveal" style={{ '--tilt': `${[-3, 2, -1, 3][i]}deg` } as React.CSSProperties}>
+              <b>{s.group}</b>
+              <p>{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const contactClip = tornClip(42, { amp: 18 })
+
+export function Contact() {
+  const words = ["LET'S TALK", 'CONTACT', "LET'S BUILD"]
+  return (
+    <section className="contact" id="contact" aria-labelledby="ct-title" style={{ clipPath: contactClip }}>
+      <div className="mq mq-slow" aria-hidden="true">
+        <div className="mq-track">
+          {[0, 1].map((k) => (
+            <div className="mq-group" key={k}>
+              {words.map((w) => (
+                <Fragment key={w}>
+                  <span className="mq-word">{w}</span>
+                  <span className="mq-glyph">✸</span>
+                </Fragment>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="contact-body">
+        <h2 id="ct-title" className="sr-only">Contact</h2>
+        <p className="contact-lead">
+          Open to <b>Business Analyst</b> and <b>Product</b> internships & roles — especially in EdTech.
+        </p>
+        <div className="contact-links">
+          <a href={`mailto:${profile.email}`}>
+            <MailIcon /> {profile.email}
+          </a>
+          {profile.socials.linkedin && (
+            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">
+              <LinkedInIcon /> LinkedIn
+            </a>
+          )}
+          <a href={profile.socials.github} target="_blank" rel="noreferrer">
+            <GitHubIcon /> GitHub
+          </a>
+        </div>
+        <p className="contact-loc">{profile.location}</p>
+      </div>
+    </section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="foot">
+      <span>© {profile.year} {profile.name}</span>
+      <span className="hand">made with ♣ + Claude Code</span>
+      <a href="#top">back to top ↑</a>
+    </footer>
+  )
+}
