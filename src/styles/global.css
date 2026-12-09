@@ -148,6 +148,7 @@ p {
 
 .page {
   container-type: inline-size;
+  overflow-x: clip; /* items waiting to slide/drop in never widen the page */
 }
 
 /* ==========================================================================
@@ -184,7 +185,7 @@ p {
   white-space: nowrap;
 }
 
-/* the "O": user's photo with an ink / threshold look */
+/* the "O": user's pixel-style portrait, in its own colours, inside an ink ring */
 .ph-o {
   position: relative;
   width: calc(98 * var(--u));
@@ -200,15 +201,6 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(2.6) brightness(1.18);
-}
-.ph-o::after {
-  /* print grain on the ink face */
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(rgb(0 0 0 / 0.35) 0.6px, transparent 0.8px) 0 0 / 3px 3px;
-  mix-blend-mode: multiply;
 }
 
 .ph-sign {
@@ -231,7 +223,7 @@ p {
 .ph-arrow path {
   stroke-dasharray: 120;
   stroke-dashoffset: 120;
-  animation: draw 9s ease-out infinite;
+  animation: draw 0.6s ease-out 0.3s both; /* drawn once, then it stays */
 }
 .ph-signature {
   position: absolute;
@@ -244,35 +236,22 @@ p {
   white-space: nowrap;
   transform: rotate(-6deg);
   clip-path: inset(-20% 100% -20% 0);
-  animation: write 9s steps(28, end) infinite;
+  animation: write 2s steps(28, end) 0.5s both; /* written once, then it stays */
 }
 @keyframes write {
-  0%,
-  6% {
+  from {
     clip-path: inset(-20% 100% -20% 0);
   }
-  30%,
-  92% {
+  to {
     clip-path: inset(-20% 0 -20% 0);
-    opacity: 1;
-  }
-  100% {
-    clip-path: inset(-20% 0 -20% 0);
-    opacity: 0;
   }
 }
 @keyframes draw {
-  0% {
+  from {
     stroke-dashoffset: 120;
   }
-  6%,
-  92% {
+  to {
     stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
   }
 }
 
@@ -285,7 +264,7 @@ p {
   margin-top: calc(-6 * var(--u));
 }
 .glyphs span:nth-child(2) {
-  animation: spin 12s linear infinite;
+  animation: spin 1.6s cubic-bezier(0.34, 1.2, 0.64, 1) 0.6s both; /* one turn on load */
 }
 
 @keyframes spin {
@@ -326,10 +305,38 @@ p {
   object-fit: contain; /* show the whole person, never crop */
   object-position: 50% 100%;
 }
-.sel-flash {
+/* Visitors can drag the frame around the HELLO block and resize it from the corners. */
+.sel {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.sel.is-moved,
+.sel.is-active {
+  z-index: 5;
+}
+.sel.is-active {
+  cursor: grabbing;
+}
+.sel:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 5px;
+}
+.sel-box img {
+  pointer-events: none;
+}
+.h-tl,
+.h-br {
+  cursor: nwse-resize;
+}
+.h-tr,
+.h-bl {
+  cursor: nesw-resize;
+}
+.sel .h-grab::before {
+  content: ''; /* bigger hit area for fingers */
   position: absolute;
-  inset: 0;
-  background: #fff;
+  inset: -10px;
 }
 .sel .h {
   position: absolute;
@@ -478,7 +485,12 @@ p {
 .mq-track {
   display: flex;
   width: max-content;
-  animation: marquee 38s linear infinite;
+  animation: marquee 18s linear infinite;
+  animation-play-state: paused; /* still at rest so the page stays calm */
+}
+.band-wrap:hover .mq-track,
+.contact .mq:hover .mq-track {
+  animation-play-state: running;
 }
 .mq-group {
   display: flex;
@@ -503,8 +515,8 @@ p {
 }
 
 /* Top band: smaller words with room for Vietnamese diacritics (Â, Ù).
-   Mouse users see the name at rest and pull the rest across by hovering;
-   touch screens have no hover, so the band scrolls slowly by itself. */
+   Visitors see the name at rest and pull the rest across by hovering
+   (a tap does the same on touch screens). */
 .band-wrap .mq-word {
   font-size: calc(28 * var(--u)); /* name + PORTFOLIO 2026 fit side by side */
   line-height: 1.3;
@@ -515,18 +527,6 @@ p {
 }
 .band-wrap .mq-group {
   padding-left: calc(24 * var(--u)); /* on each copy, so the loop stays seamless */
-}
-.band-wrap .mq-track {
-  animation-duration: 46s;
-}
-@media (hover: hover) {
-  .band-wrap .mq-track {
-    animation-duration: 18s;
-    animation-play-state: paused;
-  }
-  .band-wrap:hover .mq-track {
-    animation-play-state: running;
-  }
 }
 
 .paper-tear {
@@ -574,6 +574,21 @@ p {
   background: var(--red);
   animation: blink 1s steps(1) infinite;
 }
+/* once the heading is typed, the caret blinks twice and goes away */
+.type-h.is-done .caret {
+  opacity: 0;
+  animation: caret-out 1.6s steps(1);
+}
+@keyframes caret-out {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0;
@@ -589,19 +604,133 @@ p {
   text-align: center;
 }
 
-/* reveal on scroll (uses individual transform props so --tilt keeps working) */
+/* ---------- Scroll reveals: a "living collage" ----------
+   App.tsx adds .visible when an element scrolls in (with a stagger index --d
+   for things that arrive together) and .settled once the entrance is over.
+   Individual transform props keep each element's --tilt as the resting pose. */
 .reveal {
+  --delay: calc(var(--d, 0) * 90ms);
+  --dur: 0.8s;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   opacity: 0;
   translate: 0 28px;
+  /* after settling: quick hover response */
   transition:
-    opacity 0.7s ease,
-    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease,
+    translate 0.35s ease,
     rotate 0.35s ease,
     scale 0.35s ease;
+}
+.reveal:not(.settled) {
+  transition:
+    opacity 0.55s ease var(--delay),
+    translate var(--dur) var(--spring) var(--delay),
+    rotate var(--dur) var(--spring) var(--delay),
+    scale var(--dur) var(--spring) var(--delay);
 }
 .reveal.visible {
   opacity: 1;
   translate: 0 0;
+}
+
+/* polaroids + paper cards: dropped onto the board, then taped down */
+.reveal[data-reveal='drop']:not(.visible) {
+  translate: 0 -44px;
+  rotate: calc(var(--tilt, 0deg) + 8deg);
+  scale: 1.06;
+}
+.reveal[data-reveal='drop'] .tape {
+  transition: scale 0.4s var(--spring) calc(var(--delay) + 0.45s);
+}
+.reveal[data-reveal='drop']:not(.visible) .tape {
+  scale: 0.2;
+}
+/* sticky notes: slapped on */
+.reveal[data-reveal='slap'] {
+  --dur: 0.5s;
+}
+.reveal[data-reveal='slap']:not(.visible) {
+  translate: 0 0;
+  rotate: calc(var(--tilt, 0deg) - 7deg);
+  scale: 1.2;
+}
+/* ticket stubs: slid in from alternating sides */
+.reveal[data-reveal='slide-l']:not(.visible) {
+  translate: -60px 0;
+}
+.reveal[data-reveal='slide-r']:not(.visible) {
+  translate: 60px 0;
+}
+/* logos: popped in */
+.reveal[data-reveal='pop'] {
+  --delay: calc(var(--d, 0) * 45ms);
+  --dur: 0.6s;
+}
+.reveal[data-reveal='pop']:not(.visible) {
+  translate: 0 10px;
+  scale: 0.55;
+}
+/* list items: a quick fade-up */
+.reveal[data-reveal='up'] {
+  --delay: calc(var(--d, 0) * 60ms);
+  --dur: 0.6s;
+}
+.reveal[data-reveal='up']:not(.visible) {
+  translate: 0 16px;
+}
+/* black band / contact: the strip is torn open from the left. The clip sits on
+   an inner .tear-clip layer so the observed element itself is never clipped. */
+.reveal[data-reveal='tear'] {
+  translate: none;
+}
+.reveal[data-reveal='tear']:not(.visible) {
+  opacity: 1;
+  translate: none;
+}
+.reveal[data-reveal='tear'] .tear-clip {
+  clip-path: inset(-300px 0 -300px 0);
+  transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) var(--delay);
+}
+.reveal[data-reveal='tear']:not(.visible) .tear-clip {
+  clip-path: inset(-300px 100% -300px 0);
+}
+.reveal[data-reveal='tear'].settled .tear-clip {
+  clip-path: none;
+}
+.band-wrap > .tear-clip {
+  position: absolute;
+  inset: 0;
+}
+.band-wrap .mq {
+  transition: opacity 0.6s ease 0.7s;
+}
+.band-wrap:not(.visible) .mq {
+  opacity: 0;
+}
+
+/* HELLO logos pop in once the page has loaded */
+.hello .tile {
+  animation: tile-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.5s + var(--i, 0) * 60ms) both;
+}
+@keyframes tile-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+/* scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: var(--red);
+  transform-origin: 0 50%;
+  scale: 0 1;
+  pointer-events: none;
 }
 
 .tape {
@@ -1071,13 +1200,17 @@ p {
   translate: none;
 }
 .mq-slow .mq-track {
-  animation-duration: 26s;
+  animation-duration: 20s;
 }
 .contact .mq-word {
-  font-size: clamp(48px, 11vw, 130px);
+  font-size: clamp(22px, 3.6vw, 52px); /* small enough to read LET'S TALK · CONTACT at a glance */
+  line-height: 1.3;
+}
+.contact .mq-group {
+  padding-left: clamp(16px, 3vw, 40px); /* on each copy, so the loop stays seamless */
 }
 .contact .mq-glyph {
-  font-size: clamp(26px, 5vw, 60px);
+  font-size: clamp(14px, 2vw, 30px);
   color: var(--red);
 }
 .contact-body {
@@ -1507,32 +1640,11 @@ p {
   }
 }
 
+/* Every effect on this page plays once per visit (or is started by the visitor),
+   so the owner chose to show them to everyone. Reduced motion only turns off
+   smooth anchor scrolling. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .ph-signature {
-    clip-path: none;
-  }
-  .ph-arrow path {
-    stroke-dashoffset: 0;
-  }
-  .reveal {
-    opacity: 1;
-    translate: none;
-  }
-}
-
-/* The top band's pull starts only when the visitor hovers it, so it stays on
-   with reduced motion; at rest the band is still and shows the name. */
-@media (prefers-reduced-motion: reduce) and (hover: hover) {
-  .band-wrap:hover .mq-track {
-    animation: marquee 18s linear infinite !important;
   }
 }

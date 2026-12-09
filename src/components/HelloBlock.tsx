@@ -27,8 +27,8 @@ export default function HelloBlock() {
       <div className="hello-right">
         <h3 className="h-md">SKILLS</h3>
         <div className="tiles">
-          {tools.slice(0, 9).map((t) => (
-            <ToolTile key={t.name} tool={t} />
+          {tools.slice(0, 9).map((t, i) => (
+            <ToolTile key={t.name} tool={t} i={i} />
           ))}
         </div>
 

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const noAnim = () =>
-  matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)
+const noAnim = () => !('IntersectionObserver' in window)
 
 // Big heading that types itself when it scrolls into view (like "THE STU…" in the reference).
 export default function TypeHeading({ id, text }: { id: string; text: string }) {
@@ -34,7 +33,7 @@ export default function TypeHeading({ id, text }: { id: string; text: string }) 
   }, [text])
 
   return (
-    <h2 id={id} ref={ref} className="type-h" aria-label={text}>
+    <h2 id={id} ref={ref} className={`type-h${n >= text.length ? ' is-done' : ''}`} aria-label={text}>
       <span aria-hidden="true">{text.slice(0, n)}</span>
       <span className="caret" aria-hidden="true" />
     </h2>

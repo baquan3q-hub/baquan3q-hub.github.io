@@ -23,6 +23,7 @@ function Polaroid({ p, n, onOpen }: { p: Project; n: number; onOpen: (el: HTMLBu
   return (
     <button
       className="polaroid reveal"
+      data-reveal="drop"
       style={{ '--tilt': `${tilts[n % tilts.length]}deg` } as React.CSSProperties}
       onClick={(e) => onOpen(e.currentTarget)}
       aria-haspopup="dialog"

@@ -54,7 +54,7 @@ export function Experience() {
       <TypeHeading id="xp-title" text="EXPERIENCE" />
       <div className="xp-grid">
         {experience.map((x) => (
-          <article key={x.company} className="paper-card reveal" style={{ '--tilt': '-1deg' } as React.CSSProperties}>
+          <article key={x.company} className="paper-card reveal" data-reveal="drop" style={{ '--tilt': '-1deg' } as React.CSSProperties}>
             <span className="tape tape-l" aria-hidden="true" />
             <span className="tape tape-r" aria-hidden="true" />
             <header className="card-head">
@@ -80,7 +80,7 @@ export function Experience() {
           </article>
         ))}
 
-        <article className="paper-card reveal" style={{ '--tilt': '1.5deg' } as React.CSSProperties}>
+        <article className="paper-card reveal" data-reveal="drop" style={{ '--tilt': '1.5deg' } as React.CSSProperties}>
           <span className="tape tape-c" aria-hidden="true" />
           <header className="card-head">
             <img src={ed.logo} alt="VNU logo" width="56" height="56" />
@@ -109,7 +109,7 @@ export function Experience() {
   )
 }
 
-function Stub({ a, dark }: { a: Award; dark?: boolean }) {
+function Stub({ a, i, dark }: { a: Award; i: number; dark?: boolean }) {
   const open = useLightbox()
   const photos = a.photos ?? []
   const body = (
@@ -135,9 +135,10 @@ function Stub({ a, dark }: { a: Award; dark?: boolean }) {
     </>
   )
   const cls = `stub reveal ${dark ? 'stub-dark' : ''}`
-  if (!photos.length) return <article className={cls}>{body}</article>
+  const side = i % 2 ? 'slide-r' : 'slide-l'
+  if (!photos.length) return <article className={cls} data-reveal={side}>{body}</article>
   return (
-    <button className={`${cls} stub-btn`} onClick={() => open(photos)} aria-label={`${a.title}: view ${photos.length > 1 ? 'photos' : 'certificate'}`}>
+    <button className={`${cls} stub-btn`} data-reveal={side} onClick={() => open(photos)} aria-label={`${a.title}: view ${photos.length > 1 ? 'photos' : 'certificate'}`}>
       {body}
     </button>
   )
@@ -149,14 +150,14 @@ export function Awards() {
       <TypeHeading id="aw-title" text="AWARDS" />
       <p className="hand-note">competition prizes ✸</p>
       <div className="stub-grid">
-        {prizes.map((a) => (
-          <Stub key={a.title} a={a} dark />
+        {prizes.map((a, i) => (
+          <Stub key={a.title} a={a} i={i} dark />
         ))}
       </div>
       <p className="hand-note">courses &amp; certificates ✦</p>
       <div className="stub-grid">
-        {certificates.map((a) => (
-          <Stub key={a.title} a={a} />
+        {certificates.map((a, i) => (
+          <Stub key={a.title} a={a} i={i} />
         ))}
       </div>
     </section>
@@ -169,7 +170,7 @@ export function Skills() {
       <TypeHeading id="sk-title" text="SKILLS" />
       <div className="sk-tools">
         {tools.map((t) => (
-          <div key={t.name} className="sk-tool">
+          <div key={t.name} className="sk-tool reveal" data-reveal="pop">
             <ToolTile tool={t} big />
             <span>{t.name}</span>
           </div>
@@ -180,13 +181,15 @@ export function Skills() {
           <p className="hand-note">hard skills ↓</p>
           <ul className="hard">
             {hardSkills.map((s) => (
-              <li key={s}>{s}</li>
+              <li key={s} className="reveal" data-reveal="up">
+                {s}
+              </li>
             ))}
           </ul>
         </div>
         <div className="notes">
           {softSkills.map((s, i) => (
-            <div key={s.group} className="sticky reveal" style={{ '--tilt': `${[-3, 2, -1, 3][i]}deg` } as React.CSSProperties}>
+            <div key={s.group} className="sticky reveal" data-reveal="slap" style={{ '--tilt': `${[-3, 2, -1, 3][i]}deg` } as React.CSSProperties}>
               <b>{s.group}</b>
               <p>{s.text}</p>
             </div>
@@ -202,42 +205,46 @@ const contactClip = tornClip(42, { amp: 18 })
 export function Contact() {
   const words = ["LET'S TALK", 'CONTACT', "LET'S BUILD"]
   return (
-    <section className="contact" id="contact" aria-labelledby="ct-title" style={{ clipPath: contactClip }}>
-      <div className="mq mq-slow" aria-hidden="true">
-        <div className="mq-track">
-          {[0, 1].map((k) => (
-            <div className="mq-group" key={k}>
-              {words.map((w) => (
-                <Fragment key={w}>
-                  <span className="mq-word">{w}</span>
-                  <span className="mq-glyph">✸</span>
-                </Fragment>
+    <div className="reveal" data-reveal="tear">
+      <div className="tear-clip">
+        <section className="contact" id="contact" aria-labelledby="ct-title" style={{ clipPath: contactClip }}>
+          <div className="mq mq-slow" aria-hidden="true">
+            <div className="mq-track">
+              {[0, 1].map((k) => (
+                <div className="mq-group" key={k}>
+                  {words.map((w) => (
+                    <Fragment key={w}>
+                      <span className="mq-word">{w}</span>
+                      <span className="mq-glyph">✸</span>
+                    </Fragment>
+                  ))}
+                </div>
               ))}
             </div>
-          ))}
-        </div>
+          </div>
+          <div className="contact-body">
+            <h2 id="ct-title" className="sr-only">Contact</h2>
+            <p className="contact-lead">
+              Open to <b>Business Analyst</b> and <b>Product</b> internships & roles — especially in EdTech.
+            </p>
+            <div className="contact-links">
+              <a href={`mailto:${profile.email}`}>
+                <MailIcon /> {profile.email}
+              </a>
+              {profile.socials.linkedin && (
+                <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">
+                  <LinkedInIcon /> LinkedIn
+                </a>
+              )}
+              <a href={profile.socials.github} target="_blank" rel="noreferrer">
+                <GitHubIcon /> GitHub
+              </a>
+            </div>
+            <p className="contact-loc">{profile.location}</p>
+          </div>
+        </section>
       </div>
-      <div className="contact-body">
-        <h2 id="ct-title" className="sr-only">Contact</h2>
-        <p className="contact-lead">
-          Open to <b>Business Analyst</b> and <b>Product</b> internships & roles — especially in EdTech.
-        </p>
-        <div className="contact-links">
-          <a href={`mailto:${profile.email}`}>
-            <MailIcon /> {profile.email}
-          </a>
-          {profile.socials.linkedin && (
-            <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">
-              <LinkedInIcon /> LinkedIn
-            </a>
-          )}
-          <a href={profile.socials.github} target="_blank" rel="noreferrer">
-            <GitHubIcon /> GitHub
-          </a>
-        </div>
-        <p className="contact-loc">{profile.location}</p>
-      </div>
-    </section>
+    </div>
   )
 }
 

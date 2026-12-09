@@ -20,17 +20,21 @@ function Track() {
 
 export default function MarqueeBand() {
   return (
-    <div className="band-wrap">
-      <div className="band" style={{ clipPath: bandClip }}>
-        <div className="band-crease" />
-        <div className="mq" aria-hidden="true">
-          <div className="mq-track">
-            <Track />
-            <Track />
+    <div className="band-wrap reveal" data-reveal="tear">
+      {/* the tear reveal clips this layer, not .band-wrap itself (the observer
+          would see a fully clipped element as off-screen) */}
+      <div className="tear-clip">
+        <div className="band" style={{ clipPath: bandClip }}>
+          <div className="band-crease" />
+          <div className="mq" aria-hidden="true">
+            <div className="mq-track">
+              <Track />
+              <Track />
+            </div>
           </div>
         </div>
+        <div className="paper-tear" style={{ clipPath: paperClip }} aria-hidden="true" />
       </div>
-      <div className="paper-tear" style={{ clipPath: paperClip }} aria-hidden="true" />
       <p className="sr-only">{profile.marquee.join(' · ')}</p>
     </div>
   )
