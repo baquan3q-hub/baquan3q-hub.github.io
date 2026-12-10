@@ -5,12 +5,15 @@ import '@fontsource-variable/inter'
 import '@fontsource/dancing-script/600.css'
 import './styles/global.css'
 import App from './App.tsx'
+import LangProvider from './components/LangProvider'
 
 // A reload starts at the top, so the entrance effects play from the beginning.
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LangProvider>
+      <App />
+    </LangProvider>
   </StrictMode>,
 )

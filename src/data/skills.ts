@@ -1,4 +1,7 @@
 // ✏️ Tools (shown as app-icon tiles) and hard / soft skills.
+// Text in { en: ..., vi: ... } changes with the EN / VI switch.
+
+import type { L } from '../lib/i18n'
 
 export type Tool = {
   name: string
@@ -26,21 +29,52 @@ export const tools: Tool[] = [
   { name: 'Google Flow (Veo)', icon: '/img/tools/flow.webp' },
 ]
 
-export const hardSkills = [
-  'Requirement gathering & analysis',
-  'Elicitation · user stories · user flows',
-  'BRD · PRD · SRS · FRD',
-  'UML · BPMN · FDD',
-  'SQL · API & system integration',
-  'Wireframes & prototypes',
-  'Agile / Scrum',
-  'Testing & UAT',
-  'AI literacy · AI automation · AI workflows',
-]
+export const hardSkills = {
+  en: [
+    'Requirement gathering & analysis',
+    'Elicitation · user stories · user flows',
+    'BRD · PRD · SRS · FRD',
+    'UML · BPMN · FDD',
+    'SQL · API & system integration',
+    'Wireframes & prototypes',
+    'Agile / Scrum',
+    'Testing & UAT',
+    'AI literacy · AI automation · AI workflows',
+  ],
+  vi: [
+    'Thu thập & phân tích yêu cầu',
+    'Khơi gợi yêu cầu · user story · luồng người dùng',
+    'BRD · PRD · SRS · FRD',
+    'UML · BPMN · FDD',
+    'SQL · API & tích hợp hệ thống',
+    'Wireframe & prototype',
+    'Agile / Scrum',
+    'Kiểm thử & UAT',
+    'Hiểu biết AI · tự động hoá bằng AI · quy trình AI',
+  ],
+}
 
-export const softSkills: { group: string; text: string }[] = [
-  { group: 'Communication', text: 'Effective listening, speaking and writing.' },
-  { group: 'Interpersonal', text: 'Teamwork, empathy and conflict resolution.' },
-  { group: 'Thinking', text: 'Problem-solving, creativity, critical and systems thinking.' },
-  { group: 'Attitude', text: 'Adaptable, proactive, consistent, quick self-learner.' },
+export const softSkills: { group: L; text: L }[] = [
+  {
+    group: { en: 'Communication', vi: 'Giao tiếp' },
+    text: { en: 'Effective listening, speaking and writing.', vi: 'Lắng nghe, nói và viết hiệu quả.' },
+  },
+  {
+    group: { en: 'Interpersonal', vi: 'Quan hệ' },
+    text: { en: 'Teamwork, empathy and conflict resolution.', vi: 'Làm việc nhóm, thấu cảm và giải quyết mâu thuẫn.' },
+  },
+  {
+    group: { en: 'Thinking', vi: 'Tư duy' },
+    text: {
+      en: 'Problem-solving, creativity, critical and systems thinking.',
+      vi: 'Giải quyết vấn đề, sáng tạo, tư duy phản biện và tư duy hệ thống.',
+    },
+  },
+  {
+    group: { en: 'Attitude', vi: 'Thái độ' },
+    text: {
+      en: 'Adaptable, proactive, consistent, quick self-learner.',
+      vi: 'Thích nghi, chủ động, kiên trì, tự học nhanh.',
+    },
+  },
 ]

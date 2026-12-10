@@ -5,6 +5,8 @@ import { projectPhotos } from '../data/gallery'
 import { useLightbox } from '../lib/lightbox'
 import ToolTile from './ToolTile'
 import TypeHeading from './TypeHeading'
+import { contexts, tagNames, ui } from '../data/ui'
+import { formatRange, useLang } from '../lib/i18n'
 
 const tilts = [-4, 3, -2, 5, -5, 2, -3, 4]
 
@@ -18,8 +20,17 @@ function softBreaks(name: string) {
   ))
 }
 
+/** Tag in the current language (Vietnamese names come from ui.ts → tagNames). */
+function useTag() {
+  const { lang } = useLang()
+  return (tag: string) => (lang === 'vi' ? (tagNames[tag] ?? tag) : tag)
+}
+
 function Polaroid({ p, n, onOpen }: { p: Project; n: number; onOpen: (el: HTMLButtonElement) => void }) {
+  const { t } = useLang()
+  const tag = useTag()
   const cover = projectPhotos[p.short]?.[0]
+  const year = p.end ? p.end.slice(0, 4) : t(ui.work.now)
   return (
     <button
       className="polaroid reveal"
@@ -27,7 +38,7 @@ function Polaroid({ p, n, onOpen }: { p: Project; n: number; onOpen: (el: HTMLBu
       style={{ '--tilt': `${tilts[n % tilts.length]}deg` } as React.CSSProperties}
       onClick={(e) => onOpen(e.currentTarget)}
       aria-haspopup="dialog"
-      aria-label={`${p.short}: open case study`}
+      aria-label={`${p.short}: ${t(ui.work.open)}`}
     >
       <span className="tape" aria-hidden="true" />
       <span
@@ -40,12 +51,13 @@ function Polaroid({ p, n, onOpen }: { p: Project; n: number; onOpen: (el: HTMLBu
           <>
             <span className="pol-num">{String(n + 1).padStart(2, '0')}</span>
             <span className="pol-name">{softBreaks(p.short)}</span>
-            <span className="pol-tags">{p.tags.slice(0, 3).join(' · ')}</span>
+            <span className="pol-tags">{p.tags.slice(0, 3).map(tag).join(' · ')}</span>
           </>
         )}
       </span>
       <span className="pol-cap">
-        {p.short} · {p.date.split(' ').pop()}
+        {p.short} · {year}
+        <span className="pol-ctx">{t(contexts[p.context])}</span>
       </span>
     </button>
   )
@@ -62,7 +74,10 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
       document.body.style.overflow = ''
     }
   }, [])
-  const projectTools = tools.filter((t) => p.tools.includes(t.name))
+  const { t, lang } = useLang()
+  const tag = useTag()
+  const x = p.text[lang]
+  const projectTools = tools.filter((tool) => p.tools.includes(tool.name))
   const photos = projectPhotos[p.short] ?? []
   const openLightbox = useLightbox()
 
@@ -75,66 +90,81 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
       onClick={(e) => e.target === ref.current && ref.current?.close()}
     >
       <div className="panel-inner">
-        <button className="panel-close" onClick={() => ref.current?.close()} aria-label="Close">
+        <button className="panel-close" onClick={() => ref.current?.close()} aria-label={t(ui.work.close)}>
           ✕
         </button>
         <p className="panel-num" style={{ background: p.cover.bg, color: p.cover.ink }}>
           {String(n + 1).padStart(2, '0')}
         </p>
-        <h3 id="panel-title" className="panel-title">{p.title}</h3>
-        <p className="panel-sub">{p.subtitle}</p>
+        <h3 id="panel-title" className="panel-title">{x.title}</h3>
+        <p className="panel-sub">{x.subtitle}</p>
         <p className="panel-meta">
-          <span>{p.date}</span>
-          <span>{p.role}</span>
+          <span>{formatRange(p.start, p.end, lang)}</span>
+          <span className="panel-ctx">{t(contexts[p.context])}</span>
+          <span>{x.role}</span>
         </p>
 
         {photos.length > 0 && (
-          <div className="ph-strip" role="group" aria-label="Project photos">
-            {photos.map((ph, k) => (
+          <div className="ph-strip" role="group" aria-label={t(ui.work.photos)}>
+            {photos.map((ph, k) => {
+              const cap = ph.caption ? t(ph.caption) : ''
+              return (
               <button
                 key={ph.src}
                 style={{ '--r': `${[-2, 1.5, -1, 2.5][k % 4]}deg` } as React.CSSProperties}
                 onClick={() => openLightbox(photos, k)}
-                aria-label={`View photo ${k + 1} of ${photos.length}${ph.caption ? `: ${ph.caption}` : ''}`}
+                aria-label={`${t(ui.lightbox.photo)} ${k + 1} ${t(ui.lightbox.of)} ${photos.length}${cap ? `: ${cap}` : ''}`}
               >
                 <span className="tape" aria-hidden="true" />
                 <img src={ph.thumb} alt="" width={ph.w} height={ph.h} loading="lazy" decoding="async" />
               </button>
-            ))}
+              )
+            })}
           </div>
         )}
 
-        <h4 className="hand-label">the problem ↓</h4>
-        <p>{p.goal}</p>
+        <h4 className="hand-label">{t(ui.work.problem)}</h4>
+        <p>{x.goal}</p>
 
-        <h4 className="hand-label">what I did ↓</h4>
+        <h4 className="hand-label">{t(ui.work.thinking)}</h4>
         <ul className="ticks">
-          {p.did.map((d) => (
+          {x.thinking.map((d) => (
             <li key={d}>{d}</li>
           ))}
         </ul>
 
-        <h4 className="hand-label">outcome ↓</h4>
+        {x.ai.length > 0 && (
+          <>
+            <h4 className="hand-label">{t(ui.work.ai)}</h4>
+            <ul className="ticks">
+              {x.ai.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        <h4 className="hand-label">{t(ui.work.outcome)}</h4>
         <ul className="ticks ticks-red">
-          {p.outcome.map((d) => (
+          {x.outcome.map((d) => (
             <li key={d}>{d}</li>
           ))}
         </ul>
 
         <div className="panel-foot">
           <div className="tiles">
-            {projectTools.map((t) => (
-              <ToolTile key={t.name} tool={t} />
+            {projectTools.map((tool) => (
+              <ToolTile key={tool.name} tool={tool} />
             ))}
           </div>
           <ul className="chips">
-            {p.tags.map((t) => (
-              <li key={t}>{t}</li>
+            {p.tags.map((g) => (
+              <li key={g}>{tag(g)}</li>
             ))}
           </ul>
           {p.link && (
             <a className="btn-ink" href={p.link} target="_blank" rel="noreferrer">
-              {p.linkLabel} ↗
+              {x.linkLabel} ↗
             </a>
           )}
         </div>
@@ -146,14 +176,16 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
 export default function Work() {
   const [open, setOpen] = useState<number | null>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
+  const { t } = useLang()
+  const heading = t(ui.heading.work)
   return (
     <section className="sec work" id="work" aria-labelledby="work-title">
-      <TypeHeading id="work-title" text="THE WORK" />
-      <p className="hand-note center">click a photo to open the case study ↓</p>
+      <TypeHeading key={heading} id="work-title" text={heading} />
+      <p className="hand-note center">{t(ui.work.note)}</p>
       <div className="pol-grid">
         {projects.map((p, n) => (
           <Polaroid
-            key={p.title}
+            key={p.short}
             p={p}
             n={n}
             onOpen={(el) => {

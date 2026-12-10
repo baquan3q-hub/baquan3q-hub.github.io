@@ -1,15 +1,20 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Photo } from '../data/gallery'
 import { LightboxContext } from '../lib/lightbox'
+import { useLang } from '../lib/i18n'
+import { ui } from '../data/ui'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
 function Viewer({ photos, start, onClose }: { photos: Photo[]; start: number; onClose: () => void }) {
+  const { t } = useLang()
+  const L = ui.lightbox
   const ref = useRef<HTMLDialogElement>(null)
   const [i, setI] = useState(start)
   const downX = useRef<number | null>(null)
   const n = photos.length
   const p = photos[i]
+  const caption = p.caption ? t(p.caption) : ''
   const go = useCallback((d: number) => setI((k) => (k + d + n) % n), [n])
 
   useEffect(() => {
@@ -36,7 +41,7 @@ function Viewer({ photos, start, onClose }: { photos: Photo[]; start: number; on
     <dialog
       ref={ref}
       className="lb"
-      aria-label="Photo viewer"
+      aria-label={t(L.label)}
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
       onKeyDown={(e) => {
@@ -44,7 +49,7 @@ function Viewer({ photos, start, onClose }: { photos: Photo[]; start: number; on
         else if (e.key === 'ArrowLeft') go(-1)
       }}
     >
-      <button className="lb-close" onClick={() => ref.current?.close()} aria-label="Close photo viewer">
+      <button className="lb-close" onClick={() => ref.current?.close()} aria-label={t(L.close)}>
         ✕
       </button>
 
@@ -59,25 +64,25 @@ function Viewer({ photos, start, onClose }: { photos: Photo[]; start: number; on
           if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1)
         }}
       >
-        <img src={p.src} width={p.w} height={p.h} alt={p.caption ?? ''} draggable={false} />
-        {p.caption && <figcaption>{p.caption}</figcaption>}
+        <img src={p.src} width={p.w} height={p.h} alt={caption} draggable={false} />
+        {caption && <figcaption>{caption}</figcaption>}
       </figure>
 
       {n > 1 && (
         <>
-          <button className="lb-arrow lb-prev" onClick={() => go(-1)} aria-label="Previous photo">
+          <button className="lb-arrow lb-prev" onClick={() => go(-1)} aria-label={t(L.prev)}>
             ←
           </button>
-          <button className="lb-arrow lb-next" onClick={() => go(1)} aria-label="Next photo">
+          <button className="lb-arrow lb-next" onClick={() => go(1)} aria-label={t(L.next)}>
             →
           </button>
           <p className="lb-count" aria-hidden="true">
             {pad(i + 1)} / {pad(n)}
           </p>
           <div className="lb-thumbs">
-            {photos.map((t, k) => (
-              <button key={t.src} aria-current={k === i} aria-label={`Photo ${k + 1}`} onClick={() => setI(k)}>
-                <img src={t.thumb} alt="" loading="lazy" decoding="async" />
+            {photos.map((thumb, k) => (
+              <button key={thumb.src} aria-current={k === i} aria-label={`${t(L.photo)} ${k + 1}`} onClick={() => setI(k)}>
+                <img src={thumb.thumb} alt="" loading="lazy" decoding="async" />
               </button>
             ))}
           </div>
@@ -85,8 +90,8 @@ function Viewer({ photos, start, onClose }: { photos: Photo[]; start: number; on
       )}
 
       <p className="sr-only" aria-live="polite">
-        Photo {i + 1} of {n}
-        {p.caption ? `: ${p.caption}` : ''}
+        {t(L.photo)} {i + 1} {t(L.of)} {n}
+        {caption ? `: ${caption}` : ''}
       </p>
     </dialog>
   )

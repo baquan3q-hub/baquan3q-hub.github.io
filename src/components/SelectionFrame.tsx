@@ -10,7 +10,6 @@ const MIN = 0.7
 const MAX = 1.8
 const TAG = 20 // room for the "quan.png" tag above the frame
 const STEP = 12
-const HINT = 'Portrait: drag to move, drag a corner to resize, double-click to reset'
 const CORNERS = ['tl', 'tr', 'bl', 'br']
 const keyMoves: Record<string, [number, number, number]> = {
   ArrowLeft: [-STEP, 0, 0],
@@ -36,7 +35,7 @@ function fit(p: Pose, g: Geo): Pose {
   }
 }
 
-export default function SelectionFrame({ src, alt }: { src: string; alt: string }) {
+export default function SelectionFrame({ src, alt, hint }: { src: string; alt: string; hint: string }) {
   const [pose, setPoseState] = useState<Pose>(HOME)
   const poseRef = useRef<Pose>(HOME) // latest pose, for handlers that fire faster than renders
   const setPose = (p: Pose) => {
@@ -120,8 +119,8 @@ export default function SelectionFrame({ src, alt }: { src: string; alt: string 
       style={{ translate: `${pose.x}px ${pose.y}px`, scale: String(pose.s) }}
       role="group"
       tabIndex={0}
-      aria-label={HINT}
-      title={HINT}
+      aria-label={hint}
+      title={hint}
       onPointerDown={begin(false)}
       onPointerMove={move}
       onPointerUp={end}

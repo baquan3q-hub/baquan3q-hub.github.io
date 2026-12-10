@@ -6,15 +6,19 @@ import Work from './components/Work'
 import LightboxProvider from './components/Lightbox'
 import ScrollProgress from './components/ScrollProgress'
 import { Awards, Contact, Experience, Footer, Skills } from './components/Story'
+import LangSwitch from './components/LangSwitch'
+import { useLang } from './lib/i18n'
+import { ui } from './data/ui'
 
 const nav = [
-  { href: '#work', label: 'Work' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#awards', label: 'Awards' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#work', label: ui.nav.work },
+  { href: '#experience', label: ui.nav.experience },
+  { href: '#awards', label: ui.nav.awards },
+  { href: '#contact', label: ui.nav.contact },
 ]
 
 export default function App() {
+  const { t } = useLang()
   const [atTop, setAtTop] = useState(true)
 
   // Show the floating nav only after the poster header has scrolled away.
@@ -66,10 +70,11 @@ export default function App() {
   return (
     <LightboxProvider>
       <ScrollProgress />
-      <a href="#work" className="skip-link">Skip to projects</a>
-      <nav className={`mini-nav ${atTop ? 'is-hidden' : ''}`} aria-label="Sections">
+      <a href="#work" className="skip-link">{t(ui.skip)}</a>
+      <LangSwitch />
+      <nav className={`mini-nav ${atTop ? 'is-hidden' : ''}`} aria-label={t(ui.nav.label)}>
         {nav.map((n) => (
-          <a key={n.href} href={n.href}>{n.label}</a>
+          <a key={n.href} href={n.href}>{t(n.label)}</a>
         ))}
       </nav>
       <main className="page">
