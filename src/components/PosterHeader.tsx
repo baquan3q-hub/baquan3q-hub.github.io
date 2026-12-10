@@ -3,7 +3,7 @@ import { ui } from '../data/ui'
 import { useLang } from '../lib/i18n'
 
 export default function PosterHeader() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   return (
     <header className="ph" id="top">
       <div className="ph-labels">
@@ -25,6 +25,10 @@ export default function PosterHeader() {
           <path d="M6 13 L 14 3 L 21 12" />
         </svg>
         <span className="ph-signature">{profile.signature}</span>
+        <span className="ph-motto">
+          {ui.hello.motto}
+          {lang === 'vi' && <small>{ui.hello.mottoVi}</small>}
+        </span>
       </div>
 
       <div className="glyphs" aria-hidden="true">
