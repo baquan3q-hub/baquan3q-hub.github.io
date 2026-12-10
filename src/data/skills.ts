@@ -27,6 +27,7 @@ export const tools: Tool[] = [
   { name: 'Supabase', icon: '/img/tools/supabase.svg' },
   { name: 'Vercel', icon: '/img/tools/vercel.svg' },
   { name: 'Google Flow (Veo)', icon: '/img/tools/flow.webp' },
+  { name: 'Adobe Photoshop', icon: '/img/tools/photoshop.webp' },
 ]
 
 export const hardSkills = {
@@ -35,10 +36,10 @@ export const hardSkills = {
     'Elicitation · user stories · user flows',
     'BRD · PRD · SRS · FRD',
     'UML · BPMN · FDD',
-    'SQL · API & system integration',
+    'SQL · API & system integration (Basic)',
     'Wireframes & prototypes',
     'Agile / Scrum',
-    'Testing & UAT',
+    'Testing & UAT (Basic)',
     'AI literacy · AI automation · AI workflows',
   ],
   vi: [
@@ -46,10 +47,10 @@ export const hardSkills = {
     'Khơi gợi yêu cầu · user story · luồng người dùng',
     'BRD · PRD · SRS · FRD',
     'UML · BPMN · FDD',
-    'SQL · API & tích hợp hệ thống',
+    'SQL · API & tích hợp hệ thống (cơ bản)',
     'Wireframe & prototype',
     'Agile / Scrum',
-    'Kiểm thử & UAT',
+    'Kiểm thử & UAT (cơ bản)',
     'Hiểu biết AI · tự động hoá bằng AI · quy trình AI',
   ],
 }
@@ -66,15 +67,15 @@ export const softSkills: { group: L; text: L }[] = [
   {
     group: { en: 'Thinking', vi: 'Tư duy' },
     text: {
-      en: 'Problem-solving, creativity, critical and systems thinking.',
-      vi: 'Giải quyết vấn đề, sáng tạo, tư duy phản biện và tư duy hệ thống.',
+      en: 'Problem-solving, creativity, open-mindedness, growth mindset, analytical, critical and systems thinking.',
+      vi: 'Giải quyết vấn đề, sáng tạo, cởi mở, tư duy phát triển, tư duy phân tích, phản biện và tư duy hệ thống.',
     },
   },
   {
     group: { en: 'Attitude', vi: 'Thái độ' },
     text: {
-      en: 'Adaptable, proactive, consistent, quick self-learner.',
-      vi: 'Thích nghi, chủ động, kiên trì, tự học nhanh.',
+      en: 'Adaptable, flexible, proactive, resilient, disciplined and a quick self-learner.',
+      vi: 'Thích nghi, linh hoạt, chủ động, resilience, kỷ luật và tự học nhanh.',
     },
   },
 ]

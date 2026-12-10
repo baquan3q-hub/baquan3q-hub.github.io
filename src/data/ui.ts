@@ -29,8 +29,11 @@ export const ui = {
     skills: { en: 'SKILLS', vi: 'CÔNG CỤ' },
     experience: { en: 'EXPERIENCE', vi: 'KINH NGHIỆM' },
     club: { en: 'Student club', vi: 'CLB sinh viên' },
-    clubRole: { en: 'Division Leader', vi: 'Trưởng ban' },
+    clubRole: { en: 'Leader', vi: 'Leader' },
     clubName: { en: 'Educational Technology Club', vi: 'CLB Công nghệ Giáo dục' },
+    // motto under the signature: the English line stays in both languages; vi adds a small translation
+    motto: 'good things take time ✦',
+    mottoVi: 'điều tốt đẹp cần thời gian',
     portraitHint: {
       en: 'Portrait: drag to move, drag a corner to resize, double-click to reset',
       vi: 'Ảnh chân dung: kéo để di chuyển, kéo góc để đổi cỡ, nhấp đúp để đặt lại',
