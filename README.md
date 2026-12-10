@@ -10,9 +10,12 @@ Mọi chữ trên trang nằm trong `src/data/`:
 |---|---|
 | `src/data/profile.ts` | Tên, nhãn trên đầu, đoạn HELLO, About, học vấn, email, GitHub, **LinkedIn**, chữ chạy trên dải đen |
 | `src/data/skills.ts` | Công cụ (tên + icon), hard skills, soft skills |
-| `src/data/projects.ts` | 8 dự án: mục tiêu, việc đã làm, kết quả, tag, công cụ, link, màu bìa |
+| `src/data/projects.ts` | 8 dự án: thời gian (`start`/`end`), nhãn bối cảnh (`context`), vấn đề, cách tư duy, cách dùng AI, kết quả, tag, công cụ, link, màu bìa |
 | `src/data/experience.ts` | Kinh nghiệm làm việc |
 | `src/data/awards.ts` | Giải thưởng và chứng chỉ |
+| `src/data/ui.ts` | Chữ giao diện (menu, tiêu đề mục, ghi chú nhỏ), tên nhãn bối cảnh dự án, bản dịch tag |
+
+**Hai ngôn ngữ (EN / VI):** nút `EN | VI` ở góc trên phải chuyển toàn bộ trang. Chữ nào có hai bản được viết dạng `{ en: '...', vi: '...' }`; sửa bản nào thì bản đó đổi. Trang nhớ lựa chọn của người xem; gửi link `https://baquan3q-hub.github.io/?lang=vi` để mở thẳng bản tiếng Việt. Dự án có `ai: []` thì phần "how I used AI" tự ẩn.
 
 Ảnh:
 - `public/img/portrait-tight.webp`: ảnh đã tách nền (PNG/WebP trong suốt), cắt sát người, dùng ở khung chọn. Ảnh luôn hiện trọn, không bị cắt.

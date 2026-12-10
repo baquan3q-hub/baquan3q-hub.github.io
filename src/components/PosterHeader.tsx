@@ -1,6 +1,9 @@
 import { profile } from '../data/profile'
+import { ui } from '../data/ui'
+import { useLang } from '../lib/i18n'
 
 export default function PosterHeader() {
+  const { t } = useLang()
   return (
     <header className="ph" id="top">
       <div className="ph-labels">
@@ -8,7 +11,7 @@ export default function PosterHeader() {
         <span>{profile.year}</span>
       </div>
 
-      <h1 className="ph-word" aria-label={`Portfolio of ${profile.name}`}>
+      <h1 className="ph-word" aria-label={`${t(ui.hello.portfolioOf)} ${profile.name}`}>
         <span aria-hidden="true">PORTF</span>
         <span className="ph-o" aria-hidden="true">
           <img src={profile.face} alt="" />

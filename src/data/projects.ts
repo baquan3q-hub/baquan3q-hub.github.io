@@ -1,209 +1,472 @@
-// ✏️ Projects (from the Notion "Projects" database).
+// ✏️ Projects. Each one has the same text in English (en) and Vietnamese (vi).
+// start / end: 'YYYY-MM'; end: null = still running.
+// context: where the project came from (labels in ui.ts → contexts).
+// ai: leave empty [] to hide the "how I used AI" part.
 // cover: polaroid colours, used when a project has no photos. Photos live in gallery.ts (projectPhotos).
+
+import type { L } from '../lib/i18n'
+import type { ContextKey } from './ui'
+
+export type ProjectText = {
+  title: string
+  subtitle: string
+  role: string
+  goal: string
+  thinking: string[]
+  ai: string[]
+  outcome: string[]
+  linkLabel: string
+}
 
 export type Project = {
   short: string // name on the polaroid
-  title: string
-  subtitle: string
-  date: string
-  role: string
+  start: string
+  end: string | null
+  context: ContextKey
   tags: string[]
   tools: string[]
-  goal: string
-  did: string[]
-  outcome: string[]
   link: string
-  linkLabel: string
   cover: { bg: string; ink: string }
+  text: L<ProjectText>
 }
 
 export const projects: Project[] = [
   {
     short: 'SmartLife',
-    title: 'SmartLife — All-in-one Life & Study Super App for Students',
-    subtitle: 'A personal "control center" for university students',
-    date: 'May 2026',
-    role: 'Solo Product Owner + Business Analyst + Developer',
-    tags: ['Strategy', 'Project Management', 'Problem Solving', 'Research', 'Website Design', 'Writing'],
-    tools: ['Antigravity IDE', 'Claude Code', 'Google Workspace', 'Draw.io', 'Figma', 'GitHub'],
-    goal: "Students' data is fragmented: grades in one app, spending in another, to-dos and habits everywhere, so they can't see the full picture or make good decisions. Goal: one hub that connects study, finance, habits and career data, with AI advice based on the user's own data.",
-    did: [
-      'Analysed student pain points and defined 10+ modules (GPA, AI Career Coach, CV Builder, Finance, Kanban, Habit, Journal, Pomodoro…) over 6 months.',
-      'Wrote product docs: Business Context, Feature Specs, System Architecture, Pricing Strategy, TAM/SAM/SOM.',
-      'Designed a Freemium model with 5 Pro plans and Free/Pro feature gating.',
-      'Designed the database (30+ SQL schemas, Row Level Security) and built the app with React + TypeScript + Supabase.',
-      'Integrated Gemini AI and Google Tasks / Calendar / Drive (two-way sync).',
-      'Opened SmartLife to external AI: scoped personal API keys, REST API /api/v1, an MCP server (13 tools) for Claude & Gemini, and a personal Telegram bot.',
-    ],
-    outcome: [
-      'Live Web/PWA at smartlife.courses with 10+ connected modules.',
-      'An open AI platform: my data works with Claude, Gemini and a Telegram bot through secure, scoped API keys.',
-      'Stronger product thinking, requirement analysis, prioritisation (MVP → iterations), pricing and non-functional requirements.',
-    ],
+    start: '2026-06',
+    end: null,
+    context: 'personal',
+    tags: ['Strategy', 'Problem Solving', 'Research', 'Project Management', 'Website Design', 'AI Workflow'],
+    tools: ['Claude Code', 'Antigravity IDE', 'Google Workspace', 'Draw.io', 'Figma', 'GitHub'],
     link: 'https://smartlife.courses',
-    linkLabel: 'Visit smartlife.courses',
     cover: { bg: '#111111', ink: '#f2f2ef' },
+    text: {
+      en: {
+        title: 'SmartLife — All-in-one Life & Study App for Students',
+        subtitle: 'A personal "control center" for university students',
+        role: 'Product Owner + BA, built solo with AI',
+        goal: "Students keep their lives in pieces: grades in one app, spending in another, to-dos and habits everywhere. They can't see the full picture, so planning study, money and career is guesswork. I wanted one place that joins it all up and gives advice based on the student's own data.",
+        thinking: [
+          'Started from my own week and my friends’: listed every app we opened and where we lost track. The real pain was jumping between apps, not missing features.',
+          'Grouped the needs into four areas (study, money, habits, career) and set one rule: a module only ships if it shares data with the others.',
+          'Kept the first version to daily essentials (to-dos, GPA, spending, focus timer), launched early, then added modules in small releases based on what people actually used.',
+          'Wrote short product docs before building (who it is for, the problem, Free vs Pro pricing, market size), so every decision had a reason on paper.',
+          'Connected the tools students already live in (Google Calendar, Tasks, Drive) instead of asking them to move everything over.',
+        ],
+        ai: [
+          'Used AI as a sparring partner to challenge my feature list, then kept only what students opened every day.',
+          'Built the app with AI coding assistants: I wrote the requirements and the checks for "done", AI wrote the code, and I tested every screen before release.',
+          'Put AI inside the product: an AI coach reads the student’s own grades, tasks and spending and gives specific advice, not generic tips.',
+          'Let users link their data to Claude, Gemini or a Telegram bot with a private key, so they can ask "what should I study today?" wherever they are.',
+        ],
+        outcome: [
+          '240+ users have signed up and use it.',
+          'Live web app (installable on phones) at smartlife.courses with 10+ connected modules.',
+          'Learned to prioritise: launch small, watch what people use, then build the next piece.',
+        ],
+        linkLabel: 'Visit smartlife.courses',
+      },
+      vi: {
+        title: 'SmartLife — Ứng dụng “tất cả trong một” cho sinh viên',
+        subtitle: 'Một “trung tâm điều khiển” cá nhân cho sinh viên đại học',
+        role: 'Product Owner + BA, tự xây cùng AI',
+        goal: 'Dữ liệu của sinh viên nằm rải rác: điểm ở một app, chi tiêu ở app khác, việc cần làm và thói quen mỗi nơi một chút. Không nhìn thấy bức tranh tổng thể nên việc lên kế hoạch học tập, tài chính, nghề nghiệp chủ yếu là đoán. Mình muốn một nơi kết nối tất cả và đưa lời khuyên dựa trên chính dữ liệu của sinh viên.',
+        thinking: [
+          'Bắt đầu từ tuần học của chính mình và bạn bè: liệt kê mọi app đang dùng và chỗ nào hay bị quên. Nỗi đau thật là phải nhảy qua lại giữa nhiều app, chứ không phải thiếu tính năng.',
+          'Gom nhu cầu thành 4 mảng (học tập, tài chính, thói quen, nghề nghiệp) và đặt một nguyên tắc: module nào không chia sẻ dữ liệu với các module khác thì chưa ra mắt.',
+          'Bản đầu tiên chỉ giữ những thứ dùng hằng ngày (việc cần làm, GPA, chi tiêu, hẹn giờ tập trung), ra mắt sớm, rồi thêm module qua từng đợt nhỏ dựa trên những gì người dùng thực sự dùng.',
+          'Viết tài liệu sản phẩm ngắn trước khi làm (dành cho ai, giải quyết vấn đề gì, gói Free/Pro, quy mô thị trường), để mỗi quyết định đều có lý do rõ ràng.',
+          'Kết nối với công cụ sinh viên đang dùng sẵn (Google Calendar, Tasks, Drive) thay vì bắt họ chuyển hết dữ liệu sang.',
+        ],
+        ai: [
+          'Dùng AI như một người phản biện để chất vấn danh sách tính năng, rồi chỉ giữ lại những gì sinh viên thực sự mở mỗi ngày.',
+          'Xây app cùng trợ lý lập trình AI: mình viết yêu cầu và tiêu chí “xong”, AI viết code, mình kiểm thử từng màn hình trước khi phát hành.',
+          'Đưa AI vào trong sản phẩm: trợ lý AI đọc điểm số, công việc và chi tiêu của chính người dùng để đưa lời khuyên cụ thể, không chung chung.',
+          'Cho phép người dùng kết nối dữ liệu với Claude, Gemini hoặc bot Telegram bằng khoá riêng, để hỏi “hôm nay nên học gì?” ở bất cứ đâu.',
+        ],
+        outcome: [
+          'Hơn 240 người dùng đã tạo tài khoản và sử dụng.',
+          'Web app đang chạy (cài được lên điện thoại) tại smartlife.courses với hơn 10 module kết nối với nhau.',
+          'Học được cách ưu tiên: ra mắt bản nhỏ, quan sát người dùng, rồi mới làm phần tiếp theo.',
+        ],
+        linkLabel: 'Truy cập smartlife.courses',
+      },
+    },
   },
   {
     short: 'LMS EdTech',
-    title: 'LMS EdTech Platform — Personalised LMS with Early Intervention',
-    subtitle: 'One platform for Admin, Teacher, Student and Parent',
-    date: 'Mar – Jun 2026',
-    role: 'Product Owner, Solution Architect & Developer',
-    tags: ['Research', 'Strategy', 'Problem Solving', 'Project Management', 'Website Design', 'Writing', 'Data Analytics'],
+    start: '2026-02',
+    end: '2026-05',
+    context: 'course',
+    tags: ['Research', 'Strategy', 'Problem Solving', 'Project Management', 'Writing', 'Data Analytics'],
     tools: ['Antigravity IDE', 'Draw.io', 'Google Workspace'],
-    goal: 'English centres run on scattered tools, nobody sees learning-behaviour data, and struggling students are noticed too late. Goal: research how an LMS should work, then build one platform that turns learning data into early-intervention signals.',
-    did: [
-      'Researched LMS concepts and 5 learning theories (Constructivism, SRL, Formative Assessment, Learning Analytics, Parental Involvement).',
-      'Defined target users and scope, then mapped every feature in an FDD (Functional Decomposition Diagram).',
-      'Challenged ideas with an AI IDE, then drew flowcharts and user flows.',
-      'Built the full-stack app with Next.js + Supabase + Gemini AI using Design Science Research.',
-      'Wrote the final report, slides and demo videos.',
-    ],
-    outcome: [
-      'Working MVP with 4 role portals, ~90k lines of TypeScript, 19 migrations with Row Level Security.',
-      'AI knowledge-gap analysis, real-time parent dashboard, online payments, PWA install.',
-      'Grew systems thinking (theory → design principles → features) and end-to-end ownership.',
-    ],
     link: 'https://github.com/baquan3q-hub/lms-edtech-platform',
-    linkLabel: 'View on GitHub',
     cover: { bg: '#2f5bea', ink: '#ffffff' },
+    text: {
+      en: {
+        title: 'LMS EdTech — A Learning Platform that Warns Early',
+        subtitle: 'One platform for admins, teachers, students and parents',
+        role: 'Product Owner & solution designer',
+        goal: 'English centres run on scattered tools: one for classes, one for homework, chat groups for parents. Nobody sees the learning data, so a struggling student is noticed only after a bad test. Goal: one platform that spots warning signs early.',
+        thinking: [
+          'Started with learning science, not features: read about 5 theories (self-regulated learning, formative assessment, learning analytics, parental involvement, constructivism) and turned each into a design principle.',
+          'Mapped the four users and the decision each one needs to make: a teacher asks "who is falling behind this week?", a parent asks "is my child OK?".',
+          'Drew the full feature map and user flows before building, so the scope stayed under control.',
+          'Every feature had to pass one test: does it help someone act earlier?',
+        ],
+        ai: [
+          'Asked AI to argue against my features and find gaps in the user flows before I committed to them.',
+          'Built a working product with an AI coding tool, while I owned the requirements, testing and final decisions.',
+          'Used AI inside the product to read test results and show the teacher each student’s knowledge gaps.',
+        ],
+        outcome: [
+          'Working MVP with 4 portals: admin, teacher, student and parent.',
+          'Early-warning features: AI knowledge-gap analysis and a live dashboard for parents.',
+          'Learned to go from theory → design principles → features, and to own a product end to end.',
+        ],
+        linkLabel: 'View on GitHub',
+      },
+      vi: {
+        title: 'LMS EdTech — Nền tảng học tập cảnh báo sớm',
+        subtitle: 'Một nền tảng cho quản trị viên, giáo viên, học sinh và phụ huynh',
+        role: 'Product Owner & thiết kế giải pháp',
+        goal: 'Các trung tâm tiếng Anh dùng nhiều công cụ rời rạc: một cái quản lý lớp, một cái giao bài, nhóm chat cho phụ huynh. Không ai nhìn thấy dữ liệu học tập, nên học sinh yếu chỉ được phát hiện sau một bài kiểm tra kém. Mục tiêu: một nền tảng phát hiện dấu hiệu sớm.',
+        thinking: [
+          'Bắt đầu từ khoa học học tập thay vì tính năng: tìm hiểu 5 lý thuyết (tự điều chỉnh việc học, đánh giá quá trình, phân tích dữ liệu học tập, sự tham gia của phụ huynh, kiến tạo) và biến mỗi lý thuyết thành một nguyên tắc thiết kế.',
+          'Xác định 4 nhóm người dùng và quyết định mà mỗi nhóm cần đưa ra: giáo viên cần biết “tuần này ai đang tụt lại?”, phụ huynh cần biết “con mình có ổn không?”.',
+          'Vẽ sơ đồ chức năng và luồng người dùng đầy đủ trước khi làm, để kiểm soát phạm vi.',
+          'Mỗi tính năng phải trả lời được một câu: nó có giúp ai đó hành động sớm hơn không?',
+        ],
+        ai: [
+          'Nhờ AI phản biện các tính năng và tìm lỗ hổng trong luồng người dùng trước khi chốt.',
+          'Xây sản phẩm chạy được bằng công cụ lập trình AI, còn mình chịu trách nhiệm yêu cầu, kiểm thử và quyết định cuối cùng.',
+          'Dùng AI trong sản phẩm để đọc kết quả bài kiểm tra và chỉ ra lỗ hổng kiến thức của từng học sinh cho giáo viên.',
+        ],
+        outcome: [
+          'MVP chạy được với 4 cổng: quản trị, giáo viên, học sinh và phụ huynh.',
+          'Tính năng cảnh báo sớm: AI phân tích lỗ hổng kiến thức và bảng theo dõi trực tiếp cho phụ huynh.',
+          'Học được cách đi từ lý thuyết → nguyên tắc thiết kế → tính năng, và làm chủ sản phẩm từ đầu đến cuối.',
+        ],
+        linkLabel: 'Xem trên GitHub',
+      },
+    },
   },
   {
     short: 'CogniLearn',
-    title: 'CogniLearn — AI Adaptive Learning Platform',
-    subtitle: 'K-12 platform that diagnoses knowledge gaps',
-    date: 'Jan – Jun 2026',
-    role: 'Product & research team member',
-    tags: ['Research', 'Strategy', 'Communication', 'Problem Solving', 'Writing', 'Data Analytics', 'Reporting'],
+    start: '2025-10',
+    end: '2026-04',
+    context: 'research',
+    tags: ['Research', 'Data Analytics', 'Communication', 'Problem Solving', 'Writing', 'Reporting'],
     tools: ['Antigravity IDE', 'Google Workspace', 'GitHub'],
-    goal: "Teachers lack time to find each student's knowledge gaps. CogniLearn diagnoses weaknesses, personalises practice and gives in-exam hints without revealing answers — for students, teachers and parents.",
-    did: [
-      'Challenged and co-shaped product ideas; gave user-centred feedback to refine features.',
-      "Analysed and visualised pilot data (submissions, attempts, knowledge profiles) to evaluate the system's impact.",
-      'Presented the project at competitions; built proposals, docs and slides to onboard teachers.',
-    ],
-    outcome: [
-      '1st Prize, Student Research — Faculty & VNU University of Education (2026).',
-      'Aspiring Youth Award — ActTNE: Green Intelligence Challenge, British Council (2026).',
-      'Pilot: 83 submissions, 1,335 attempts, 225 learner knowledge profiles.',
-    ],
     link: 'https://github.com/ducduong12123/cogni_learn',
-    linkLabel: 'View on GitHub',
     cover: { bg: '#f2c94c', ink: '#111111' },
+    text: {
+      en: {
+        title: 'CogniLearn — AI Adaptive Learning Platform',
+        subtitle: 'A K-12 platform that finds each student’s knowledge gaps',
+        role: 'Product & research team member',
+        goal: "Teachers don't have time to find each student's knowledge gaps. CogniLearn diagnoses weak spots, personalises practice and gives hints during a test without revealing the answer — for students, teachers and parents.",
+        thinking: [
+          'Looked at the product through teachers’ and students’ eyes: pointed out confusing steps and suggested simpler flows.',
+          'Helped read the pilot data: which questions students got stuck on, how many tries they needed, and what each student’s knowledge profile looked like.',
+          'Turned the results into a clear story for judges and teachers: problem → evidence → impact.',
+          'Prepared proposals, guides and slides so new teachers could start on their own.',
+        ],
+        ai: [
+          'AI is the heart of the product: it finds each student’s weak spots and gives hints without giving the answer away. My part was checking it from the user’s side — are the hints useful, and is the diagnosis clear to a teacher?',
+        ],
+        outcome: [
+          '1st Prize, Student Research — Faculty & VNU University of Education (2026).',
+          'Aspiring Youth Award — ActTNE: Green Intelligence Challenge, British Council (2026).',
+          'Pilot: 83 submissions, 1,335 attempts, 225 learner knowledge profiles.',
+        ],
+        linkLabel: 'View on GitHub',
+      },
+      vi: {
+        title: 'CogniLearn — Nền tảng học tập thích ứng bằng AI',
+        subtitle: 'Nền tảng K-12 tìm ra lỗ hổng kiến thức của từng học sinh',
+        role: 'Thành viên nhóm sản phẩm & nghiên cứu',
+        goal: 'Giáo viên không đủ thời gian để tìm lỗ hổng kiến thức của từng học sinh. CogniLearn chẩn đoán điểm yếu, cá nhân hoá bài luyện tập và gợi ý trong lúc làm bài mà không lộ đáp án — dành cho học sinh, giáo viên và phụ huynh.',
+        thinking: [
+          'Nhìn sản phẩm bằng góc nhìn của giáo viên và học sinh: chỉ ra các bước gây khó hiểu và đề xuất luồng đơn giản hơn.',
+          'Cùng phân tích dữ liệu thử nghiệm: học sinh hay vướng ở câu nào, cần bao nhiêu lần thử, hồ sơ kiến thức của từng em ra sao.',
+          'Biến kết quả thành một câu chuyện rõ ràng cho giám khảo và giáo viên: vấn đề → bằng chứng → tác động.',
+          'Chuẩn bị đề xuất, hướng dẫn và slide để giáo viên mới tự bắt đầu sử dụng được.',
+        ],
+        ai: [
+          'AI là trái tim của sản phẩm: tìm điểm yếu của từng học sinh và gợi ý mà không lộ đáp án. Phần của mình là kiểm tra từ phía người dùng — gợi ý có thực sự giúp ích không, và giáo viên có hiểu kết quả chẩn đoán không?',
+        ],
+        outcome: [
+          'Giải Nhất Nghiên cứu khoa học sinh viên — cấp Khoa và cấp Trường, ĐH Giáo dục – ĐHQGHN (2026).',
+          'Giải Aspiring Youth — ActTNE: Green Intelligence Challenge, British Council (2026).',
+          'Thử nghiệm: 83 bài nộp, 1.335 lượt làm bài, 225 hồ sơ kiến thức người học.',
+        ],
+        linkLabel: 'Xem trên GitHub',
+      },
+    },
   },
   {
     short: 'EnglishGo',
-    title: 'EnglishGo — English Learning Web App (UI/UX)',
-    subtitle: 'Self-study site for grades 6–9',
-    date: 'Jun 2026',
-    role: 'UI/UX designer',
+    start: '2026-06',
+    end: '2026-06',
+    context: 'courseTeam',
     tags: ['Website Design', 'Graphic Design', 'Research', 'Problem Solving'],
     tools: ['Figma'],
-    goal: 'Design a friendly English learning website for lower-secondary students: 5–10 minute lessons, videos, notes and quick tests, clear enough to self-study.',
-    did: [
-      'Designed the full UI in Figma: Home, Lessons, Unit detail, Tests and a 15-minute test flow.',
-      'Built the design system: Inter type scale, colour tokens and ~60 custom icons.',
-      'Handed the design off to a teammate who built it in HTML/CSS/JS.',
-    ],
-    outcome: ['6 responsive pages built closely from the Figma design system.'],
     link: 'https://www.figma.com/design/qVED8pcvQ4GAdAWFZHw0xJ/Final-Exam-Ptr-Web-APp?node-id=3-29',
-    linkLabel: 'Open in Figma',
     cover: { bg: '#8fd3ff', ink: '#111111' },
+    text: {
+      en: {
+        title: 'EnglishGo — English Learning Website (UI/UX)',
+        subtitle: 'A self-study site for grades 6–9',
+        role: 'UI/UX designer',
+        goal: 'Design a friendly English learning website for lower-secondary students: short lessons, videos, notes and quick tests, clear enough to study alone.',
+        thinking: [
+          'Designed for a 12–15-year-old studying alone: 5–10 minute lessons, one clear next step on every screen, nothing extra.',
+          'Designed the main journey first (home → lesson → unit → 15-minute test), then filled in the rest.',
+          'Built a small design system (type, colours, ~60 icons) so every page felt consistent and was easy to hand over.',
+          'Handed the design to a teammate who built it, and answered questions during the build.',
+        ],
+        ai: [],
+        outcome: [
+          '6 responsive pages built closely from the Figma design.',
+          'Practised designing for a specific age group and handing a design over to a developer.',
+        ],
+        linkLabel: 'Open in Figma',
+      },
+      vi: {
+        title: 'EnglishGo — Website học tiếng Anh (UI/UX)',
+        subtitle: 'Trang tự học cho học sinh lớp 6–9',
+        role: 'Thiết kế UI/UX',
+        goal: 'Thiết kế một website học tiếng Anh thân thiện cho học sinh THCS: bài học ngắn, video, ghi chú và bài kiểm tra nhanh, đủ rõ ràng để các em tự học.',
+        thinking: [
+          'Thiết kế cho một em 12–15 tuổi tự học: bài 5–10 phút, mỗi màn hình chỉ một bước tiếp theo rõ ràng, không thừa thứ gì.',
+          'Thiết kế hành trình chính trước (trang chủ → bài học → unit → bài kiểm tra 15 phút), rồi mới làm các phần còn lại.',
+          'Xây một bộ design system nhỏ (chữ, màu, ~60 icon) để các trang đồng bộ và dễ bàn giao.',
+          'Bàn giao thiết kế cho bạn cùng nhóm lập trình, và giải đáp thắc mắc trong lúc bạn làm.',
+        ],
+        ai: [],
+        outcome: [
+          '6 trang responsive được dựng sát với thiết kế Figma.',
+          'Rèn kỹ năng thiết kế cho một nhóm tuổi cụ thể và bàn giao thiết kế cho lập trình viên.',
+        ],
+        linkLabel: 'Mở trong Figma',
+      },
+    },
   },
   {
     short: 'WorkFlowEnglish',
-    title: 'WorkFlowEnglish — AI-powered English & IELTS Self-Study',
-    subtitle: 'One daily study path across 5 IELTS areas',
-    date: 'Feb 2026',
-    role: 'Learner + Product Owner, built solo',
-    tags: ['Problem Solving', 'Research', 'Strategy', 'Website Design', 'Communication'],
+    start: '2025-11',
+    end: '2026-02',
+    context: 'side',
+    tags: ['Problem Solving', 'User Research', 'Strategy', 'Website Design', 'AI Workflow'],
     tools: ['Claude Code', 'Antigravity IDE', 'Google Workspace'],
-    goal: 'My IELTS study was scattered: words in a notebook, flashcards in one app, tests on random sites, and no view of my weak question types. Goal: one tool that turns my own vocabulary and mistakes into a daily study path.',
-    did: [
-      'Interviewed classmates about how they study and where they get stuck.',
-      'Asked my English teacher for feedback on the learning flow and turned it into improvements.',
-      'Designed connected modules: vocabulary → spaced-repetition flashcards → skill practice → error log → progress dashboard.',
-      'Wrote the roadmap and shipped 50+ phased releases with React + TypeScript + Supabase + Gemini AI.',
-    ],
-    outcome: [
-      '~66k lines of TypeScript; all 12 Reading question types, Listening with dictation, AI feedback for Writing and Speaking.',
-      'Stronger systems thinking, creative problem solving and iteration from real feedback.',
-    ],
     link: '',
-    linkLabel: '',
     cover: { bg: '#f2f2ef', ink: '#111111' },
+    text: {
+      en: {
+        title: 'WorkFlowEnglish — AI-powered English & IELTS Self-Study',
+        subtitle: 'One daily study path across 5 IELTS areas',
+        role: 'Learner + Product Owner, built solo',
+        goal: 'My IELTS study was scattered: words in a notebook, flashcards in one app, tests on random sites, and no view of my weak question types. Goal: one tool that turns my own vocabulary and mistakes into a daily study path.',
+        thinking: [
+          'Started from my own problem, then checked it wasn’t just me: interviewed classmates about how they study and where they get stuck.',
+          'Found the real gap: people collect words and mistakes but never come back to them. So the core became a loop: save a word → review it at the right time → practise → log mistakes → see progress.',
+          'Asked my English teacher to review the learning flow, and reshaped it based on that feedback.',
+          'Shipped in 50+ small releases, each fixing one thing my classmates or I struggled with.',
+        ],
+        ai: [
+          'AI gives feedback on Writing and Speaking answers, so practice doesn’t stop when there’s no teacher around.',
+          'Built the whole tool with AI coding assistants: I planned the roadmap and tested each release, AI did the coding.',
+        ],
+        outcome: [
+          'Covers all 12 IELTS Reading question types, Listening with dictation, and AI feedback for Writing and Speaking.',
+          'Learned to improve from real feedback instead of guessing.',
+        ],
+        linkLabel: '',
+      },
+      vi: {
+        title: 'WorkFlowEnglish — Tự học tiếng Anh & IELTS cùng AI',
+        subtitle: 'Một lộ trình học mỗi ngày cho 5 mảng IELTS',
+        role: 'Người học + Product Owner, tự xây',
+        goal: 'Việc học IELTS của mình rất rời rạc: từ vựng ở sổ tay, flashcard ở một app, đề thi ở nhiều web khác nhau, và không biết mình yếu dạng câu hỏi nào. Mục tiêu: một công cụ biến chính từ vựng và lỗi sai của mình thành lộ trình học mỗi ngày.',
+        thinking: [
+          'Bắt đầu từ vấn đề của mình, rồi kiểm tra xem có phải chỉ mình gặp không: phỏng vấn bạn cùng lớp về cách học và chỗ hay bị kẹt.',
+          'Tìm ra khoảng trống thật: mọi người ghi từ và ghi lỗi sai nhưng không bao giờ quay lại xem. Vì vậy cốt lõi là một vòng lặp: lưu từ → ôn đúng lúc → luyện tập → ghi lỗi sai → xem tiến bộ.',
+          'Nhờ giáo viên tiếng Anh góp ý luồng học, rồi điều chỉnh theo góp ý đó.',
+          'Phát hành hơn 50 bản cập nhật nhỏ, mỗi bản giải quyết một điều mình hoặc bạn bè gặp khó.',
+        ],
+        ai: [
+          'AI chấm và góp ý bài Writing, Speaking, để việc luyện tập không bị dừng khi không có giáo viên bên cạnh.',
+          'Xây toàn bộ công cụ cùng trợ lý lập trình AI: mình lên lộ trình và kiểm thử từng bản, AI viết code.',
+        ],
+        outcome: [
+          'Có đủ 12 dạng câu hỏi IELTS Reading, Listening kèm nghe chép chính tả, và AI góp ý cho Writing, Speaking.',
+          'Học được cách cải tiến dựa trên phản hồi thật thay vì phỏng đoán.',
+        ],
+        linkLabel: '',
+      },
+    },
   },
   {
     short: 'SSCS',
-    title: 'SSCS — Smart Student Classifier & Early Warning System',
-    subtitle: 'Machine Learning + Circular 22/2021 rules',
-    date: 'May – Jun 2026',
-    role: 'Solo builder, from idea to deployment',
-    tags: ['Research', 'Problem Solving', 'Data Analytics', 'Strategy', 'Reporting', 'Writing'],
+    start: '2026-05',
+    end: '2026-06',
+    context: 'course',
+    tags: ['Research', 'Problem Solving', 'Data Analytics', 'Strategy', 'Reporting'],
     tools: ['Antigravity IDE', 'GitHub'],
-    goal: 'Teachers classify students by hand under Circular 22/2021/TT-BGDĐT — slow, error-prone, and only at term end. Goal: classify exactly as the regulation says, predict results mid-term with ML, and warn teachers early.',
-    did: [
-      'Turned every rule of Circular 22 (score thresholds, comment subjects, 45-absence limit, Art. 9 adjustment) into a Rule Engine.',
-      'Generated a synthetic dataset of 1,000 students with deliberate edge cases.',
-      'Engineered 16 features and trained Decision Tree and Random Forest models.',
-      'Hybrid architecture: legal rules override ML, plus consensus confidence and borderline alerts.',
-      'Early Warning score (0–100) with Vietnamese explanations (XAI) and "level-up" tips.',
-      'Built the 8-tab Streamlit app with AI pair-programming and deployed it.',
-    ],
-    outcome: [
-      'Live app with 8 modules; ~4,900 lines of Python in 14 modules, plus report and manual.',
-      'Learned to turn regulations into business rules and design explainable tools for teachers.',
-    ],
     link: 'https://github.com/baquan3q-hub/smart-student-classifier',
-    linkLabel: 'View on GitHub',
     cover: { bg: '#1f8a5b', ink: '#f2f2ef' },
+    text: {
+      en: {
+        title: 'SSCS — Smart Student Classifier & Early Warning',
+        subtitle: 'Vietnam’s student assessment rules + machine learning',
+        role: 'Solo, from idea to a live app',
+        goal: 'Teachers classify students by hand under Circular 22/2021 (Vietnam’s student assessment rules). It is slow, easy to get wrong, and only happens at the end of term — too late to help. Goal: classify exactly as the rules say, predict results mid-term, and warn teachers early.',
+        thinking: [
+          'Read the regulation line by line and turned every rule (score thresholds, absence limit, special cases) into a clear checklist — that became the core of the tool.',
+          'Decided the rules always win: if the prediction and the official rules disagree, the rules decide, and the teacher sees why.',
+          'Created a practice set of 1,000 students with tricky edge cases on purpose, to test the rules before trusting them.',
+          'Designed for teachers, not data scientists: a 0–100 early-warning score with a plain Vietnamese explanation and tips on what the student needs to move up a level.',
+        ],
+        ai: [
+          'Used machine learning to predict end-of-term results from mid-term data, and kept every prediction explainable so teachers can trust it.',
+          'Built and launched the app with an AI pair-programmer; I focused on the rules, the test cases and checking the results.',
+        ],
+        outcome: [
+          'Live web app with 8 modules, plus a report and a user manual.',
+          'Learned to turn a regulation into business rules — a core BA skill.',
+        ],
+        linkLabel: 'View on GitHub',
+      },
+      vi: {
+        title: 'SSCS — Phân loại học sinh thông minh & cảnh báo sớm',
+        subtitle: 'Quy chế đánh giá học sinh (Thông tư 22) + học máy',
+        role: 'Tự làm, từ ý tưởng đến app chạy thật',
+        goal: 'Giáo viên xếp loại học sinh thủ công theo Thông tư 22/2021/TT-BGDĐT: chậm, dễ sai, và chỉ làm vào cuối kỳ — khi đã quá muộn để hỗ trợ. Mục tiêu: xếp loại đúng quy chế, dự đoán kết quả từ giữa kỳ và cảnh báo sớm cho giáo viên.',
+        thinking: [
+          'Đọc kỹ từng điều của Thông tư và chuyển mọi quy định (ngưỡng điểm, giới hạn số buổi nghỉ, trường hợp đặc biệt) thành một bộ quy tắc rõ ràng — đó là lõi của công cụ.',
+          'Quyết định quy chế luôn được ưu tiên: nếu dự đoán và quy định chính thức khác nhau thì theo quy định, và giáo viên thấy được lý do.',
+          'Tự tạo bộ dữ liệu luyện tập 1.000 học sinh với nhiều trường hợp khó, để kiểm tra bộ quy tắc trước khi tin dùng.',
+          'Thiết kế cho giáo viên chứ không phải chuyên gia dữ liệu: điểm cảnh báo 0–100 kèm giải thích bằng tiếng Việt dễ hiểu và gợi ý học sinh cần làm gì để lên mức.',
+        ],
+        ai: [
+          'Dùng học máy để dự đoán kết quả cuối kỳ từ dữ liệu giữa kỳ, và giữ mọi dự đoán có thể giải thích được để giáo viên tin tưởng.',
+          'Xây và đưa app lên mạng cùng trợ lý lập trình AI; mình tập trung vào quy tắc, tình huống kiểm thử và kiểm tra kết quả.',
+        ],
+        outcome: [
+          'Web app chạy thật với 8 module, kèm báo cáo và hướng dẫn sử dụng.',
+          'Học được cách chuyển một văn bản quy định thành quy tắc nghiệp vụ — kỹ năng cốt lõi của BA.',
+        ],
+        linkLabel: 'Xem trên GitHub',
+      },
+    },
   },
   {
     short: 'Truyện mở ra',
-    title: 'Truyện mở ra – Điều hay nở hoa',
-    subtitle: 'Zero-cost digital learning repository for primary teachers',
-    date: 'Jun – Aug 2026',
-    role: 'BA + builder',
-    tags: ['Research', 'Problem Solving', 'Strategy', 'Website Design', 'Project Management', 'Communication'],
+    start: '2026-08',
+    end: '2026-09',
+    context: 'probono',
+    tags: ['Research', 'Problem Solving', 'Strategy', 'Website Design', 'Communication'],
     tools: ['Antigravity IDE', 'GitHub'],
-    goal: 'Primary Education students wanted to share ~86 grade-4 reading materials (videos, podcasts, worksheets, scripts) — too heavy for free storage, with a budget of 0 VND.',
-    did: [
-      'Gathered needs and measured the size of each material type.',
-      'Proposed hosting video & audio on YouTube and embedding them, so the free database only stores metadata.',
-      'Scoped it as a resource library, not an LMS.',
-      'Prototyped fast with AI, then built the real site; added admin roles and a moderated Community.',
-    ],
-    outcome: [
-      'Free-to-run website (React + Supabase free tier + Vercel + YouTube) — 0 VND hosting.',
-      '~86 materials organised by lesson and purpose; the team manages content themselves.',
-    ],
     link: 'https://github.com/baquan3q-hub/Khohoclieusotieuhoc',
-    linkLabel: 'View on GitHub',
     cover: { bg: '#f08bb0', ink: '#111111' },
+    text: {
+      en: {
+        title: 'Truyện mở ra – Điều hay nở hoa',
+        subtitle: 'A zero-cost digital library for primary teachers',
+        role: 'BA + builder',
+        goal: 'Primary Education students wanted to share ~86 grade-4 reading materials (videos, podcasts, worksheets, scripts). The files were too heavy for free storage, and the budget was 0 VND.',
+        thinking: [
+          'Before building anything, measured the size of each type of material: videos were most of the weight.',
+          'Key decision: put videos and audio on YouTube and embed them, so the site only stores links and descriptions. That is what made 0 VND possible.',
+          'Said no to scope creep: this is a resource library, not a full learning platform.',
+          'Made it ready to hand over: added admin roles and a moderated community so the team can run it without me.',
+        ],
+        ai: [
+          'Made a quick prototype with AI to show the team and agree on the idea before building the real site.',
+          'Built the final site with an AI coding tool, then handed it over to the team.',
+        ],
+        outcome: [
+          'A free-to-run website: 0 VND hosting.',
+          '~86 materials organised by lesson and purpose; the team manages the content themselves.',
+        ],
+        linkLabel: 'View on GitHub',
+      },
+      vi: {
+        title: 'Truyện mở ra – Điều hay nở hoa',
+        subtitle: 'Kho học liệu số miễn phí cho giáo viên tiểu học',
+        role: 'BA + người xây dựng',
+        goal: 'Các bạn sinh viên ngành Giáo dục Tiểu học muốn chia sẻ ~86 học liệu đọc lớp 4 (video, podcast, phiếu học tập, kịch bản). Dung lượng quá lớn so với các gói lưu trữ miễn phí, trong khi ngân sách là 0 đồng.',
+        thinking: [
+          'Trước khi làm gì, đo dung lượng của từng loại học liệu: video chiếm phần lớn.',
+          'Quyết định then chốt: đưa video và audio lên YouTube rồi nhúng vào, để website chỉ lưu đường link và mô tả. Nhờ vậy mới đạt được chi phí 0 đồng.',
+          'Nói “không” với việc phình phạm vi: đây là kho học liệu, không phải một nền tảng học tập đầy đủ.',
+          'Chuẩn bị để bàn giao: thêm vai trò quản trị và khu cộng đồng có kiểm duyệt để nhóm tự vận hành mà không cần mình.',
+        ],
+        ai: [
+          'Làm nhanh một bản mẫu bằng AI để nhóm xem và thống nhất ý tưởng trước khi làm bản thật.',
+          'Xây website hoàn chỉnh bằng công cụ lập trình AI, rồi bàn giao cho nhóm.',
+        ],
+        outcome: [
+          'Website vận hành miễn phí: 0 đồng chi phí lưu trữ.',
+          '~86 học liệu được sắp xếp theo bài học và mục đích; nhóm tự quản lý nội dung.',
+        ],
+        linkLabel: 'Xem trên GitHub',
+      },
+    },
   },
   {
     short: 'A Day with Quan',
-    title: 'Liberal Technology Display — Booth 3D "A Day with Quan"',
-    subtitle: 'Interactive booth story for iSchoolBus + SchoolCare',
-    date: 'Dec 2026',
-    role: 'Product Owner + Scriptwriter',
+    start: '2026-11',
+    end: '2026-12',
+    context: 'work',
     tags: ['Strategy', 'Problem Solving', 'Writing', 'Website Design', 'Video Editing'],
     tools: ['Claude Code', 'GitHub'],
-    goal: 'Booth visitors only stay 1–3 minutes, often arrive mid-way, and the booth is noisy. They need to understand what the two products do, who they are for, and how they connect.',
-    did: [
-      'Storytelling instead of a feature list: 17 steps in 8 chapters following "one school day". Each step has one frame: what happens · who gets notified · who acts next.',
-      'Systems thinking: one data file is the source of truth → it drives both the interactive web (TV + control panel) and a looping MP4 film.',
-      'Designed for the real users: the control panel gives booth staff talking points; after 60 s with no clicks the TV plays by itself.',
-      'No over-claiming: every figure was claim-checked, with ⚑ flags where the product team still had to confirm.',
-    ],
-    outcome: [
-      'From script to a Vercel deploy; every feedback round had a working build to review.',
-      'Draw calls 2,919 → 638, fps 52 → 60.',
-      '40+ automated checks click the control panel and compare against the TV screen.',
-    ],
     link: 'https://liberal-a-day-with-quan.vercel.app',
-    linkLabel: 'Open the booth demo',
     cover: { bg: '#e31b23', ink: '#ffffff' },
+    text: {
+      en: {
+        title: 'Liberal Technology Booth — "A Day with Quan"',
+        subtitle: 'An interactive booth story for iSchoolBus + SchoolCare',
+        role: 'Product Owner + scriptwriter',
+        goal: 'Booth visitors only stay 1–3 minutes, often arrive half-way through, and the booth is noisy. In that time they need to understand what the two products do, who they are for, and how they connect.',
+        thinking: [
+          'Told a story instead of listing features: one school day in 17 steps and 8 chapters. Each step answers three questions: what happens, who gets notified, who acts next.',
+          'Designed for people who arrive mid-way: every step makes sense on its own.',
+          'Designed for booth staff too: a control panel gives them talking points, and if nobody touches it for 60 seconds, the TV plays by itself.',
+          'No over-claiming: every number was checked with the product team, and unconfirmed ones were flagged until they were confirmed.',
+        ],
+        ai: [
+          'Built the interactive booth and a looping video from one shared script with Claude Code, so a change in the story updated both.',
+          'Set up 40+ automatic checks that click through the control panel and compare it with the TV, so the demo would not break on the day.',
+        ],
+        outcome: [
+          'From script to a live demo; every feedback round had a working version to try.',
+          'Runs smoothly on the booth TV, with automatic checks before each update.',
+        ],
+        linkLabel: 'Open the booth demo',
+      },
+      vi: {
+        title: 'Gian hàng Liberal Technology — “A Day with Quan”',
+        subtitle: 'Câu chuyện tương tác tại gian hàng cho iSchoolBus + SchoolCare',
+        role: 'Product Owner + viết kịch bản',
+        goal: 'Khách ghé gian hàng chỉ dừng 1–3 phút, thường đến giữa chừng, và không gian rất ồn. Trong thời gian đó họ cần hiểu hai sản phẩm làm gì, dành cho ai và kết nối với nhau thế nào.',
+        thinking: [
+          'Kể chuyện thay vì liệt kê tính năng: một ngày ở trường gồm 17 bước trong 8 chương. Mỗi bước trả lời 3 câu: chuyện gì xảy ra, ai nhận thông báo, ai hành động tiếp theo.',
+          'Thiết kế cho người đến giữa chừng: bước nào cũng tự hiểu được mà không cần xem từ đầu.',
+          'Thiết kế cho cả nhân viên gian hàng: bảng điều khiển gợi ý ý chính để nói, và nếu 60 giây không ai bấm thì màn hình TV tự chạy.',
+          'Không nói quá: mọi con số đều được đối chiếu với đội sản phẩm, số nào chưa xác nhận thì được đánh dấu cho đến khi xác nhận.',
+        ],
+        ai: [
+          'Dùng Claude Code để làm gian hàng tương tác và một video chạy lặp từ cùng một kịch bản, nên sửa câu chuyện một lần là cả hai cùng cập nhật.',
+          'Thiết lập hơn 40 bài kiểm tra tự động bấm thử bảng điều khiển và so với màn hình TV, để bản demo không lỗi vào ngày sự kiện.',
+        ],
+        outcome: [
+          'Từ kịch bản đến bản demo chạy thật; vòng góp ý nào cũng có một bản chạy được để thử.',
+          'Chạy mượt trên TV gian hàng, có kiểm tra tự động trước mỗi lần cập nhật.',
+        ],
+        linkLabel: 'Mở bản demo gian hàng',
+      },
+    },
   },
 ]

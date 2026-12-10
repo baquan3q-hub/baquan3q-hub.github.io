@@ -1640,11 +1640,114 @@ p {
   }
 }
 
+/* ---------- Language switch (EN | VI), top-right ---------- */
+
+.lang-switch {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  background: var(--ink);
+  border-radius: 99px;
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.55);
+  rotate: -2deg;
+  transition: rotate 0.25s;
+}
+.lang-switch:hover,
+.lang-switch:focus-within {
+  rotate: 0deg;
+}
+.lang-switch button {
+  position: relative;
+  z-index: 1;
+  min-width: 34px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: #f4f4f2;
+  font-family: var(--wide);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.lang-switch button:hover,
+.lang-switch button[aria-pressed='true'] {
+  opacity: 1;
+}
+.lang-switch button:focus-visible {
+  outline: 2px solid #f4f4f2;
+  outline-offset: 1px;
+}
+/* red pill that slides under the active language */
+.lang-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 99px;
+  background: var(--red);
+  transition: translate 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.lang-thumb[data-lang='vi'] {
+  translate: 100% 0;
+}
+@media (max-width: 520px) {
+  .lang-switch {
+    top: 8px;
+    right: 8px;
+  }
+  .lang-switch button {
+    min-width: 30px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+}
+
+/* Vietnamese stacks accents above capitals: give the tight display type room so
+   lines don't collide (DỤNG / MỘT / CUỘC…). */
+html[lang='vi'] .panel-title,
+html[lang='vi'] .pol-name {
+  line-height: 1.14;
+}
+
+/* small "where it came from" line under a polaroid caption and in the panel meta */
+.pol-ctx {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.panel-ctx {
+  padding: 1px 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 /* Every effect on this page plays once per visit (or is started by the visitor),
    so the owner chose to show them to everyone. Reduced motion only turns off
    smooth anchor scrolling. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .lang-switch,
+  .lang-thumb {
+    transition: none;
   }
 }
