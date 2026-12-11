@@ -42,7 +42,6 @@ function Polaroid({
   const tag = useTag()
   const cover = projectPhotos[p.short]?.[0]
   const wip = p.status === 'wip'
-  const year = p.end ? p.end.slice(0, 4) : p.start || wip ? t(ui.work.now) : ''
   return (
     <button
       className="polaroid reveal"
@@ -74,7 +73,7 @@ function Polaroid({
         )}
       </span>
       <span className="pol-cap">
-        {year ? `${p.short} · ${year}` : p.short}
+        {p.short}
         <span className="pol-ctx">{t(contexts[p.context])}</span>
       </span>
     </button>

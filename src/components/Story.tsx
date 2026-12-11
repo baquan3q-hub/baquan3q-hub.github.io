@@ -8,7 +8,7 @@ import { useLightbox } from '../lib/lightbox'
 import { tornClip } from '../lib/torn'
 import ToolTile from './ToolTile'
 import TypeHeading from './TypeHeading'
-import { GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
+import { GitHubIcon, LinkedInIcon, MailIcon, PhoneIcon } from './Icons'
 import { ui } from '../data/ui'
 import { useLang, type Text } from '../lib/i18n'
 
@@ -258,6 +258,9 @@ export function Contact() {
             <div className="contact-links">
               <a href={`mailto:${profile.email}`}>
                 <MailIcon /> {profile.email}
+              </a>
+              <a href={`tel:+84${profile.phone.slice(1)}`}>
+                <PhoneIcon /> {profile.phone}
               </a>
               {profile.socials.linkedin && (
                 <a href={profile.socials.linkedin} target="_blank" rel="noreferrer">
