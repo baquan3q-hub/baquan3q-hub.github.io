@@ -784,6 +784,50 @@ p {
 
 /* ---------- THE WORK: polaroids ---------- */
 
+/* Two paper tabs under the heading (Product & BA | Learning Design). */
+.work-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  margin: 0 0 12px;
+}
+/* small paper labels (~60% of a normal button); still >= 24px tall to tap */
+.work-tab {
+  min-height: 24px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: clamp(11px, 0.9vw, 12px);
+  line-height: 1.2;
+  cursor: pointer;
+  rotate: -1deg;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+.work-tab:nth-child(2) {
+  rotate: 1deg;
+}
+.work-tab:hover {
+  translate: -1px -1px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.work-tab[aria-selected='true'] {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 2px 2px 0 var(--red);
+}
+.work-tab:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
 .pol-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(46%, 230px), 1fr));
@@ -807,11 +851,39 @@ p {
     0 1px 1px rgb(0 0 0 / 0.08),
     0 10px 22px -8px rgb(0 0 0 / 0.35);
 }
+.polaroid[hidden] {
+  display: none; /* cards past the first 8, until "More" is pressed */
+}
 .polaroid:hover,
 .polaroid:focus-visible {
   rotate: 0deg;
   scale: 1.04;
   z-index: 3;
+}
+/* red rubber stamp on projects still in progress */
+.pol-stamp {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 6px;
+  padding: 3px 8px;
+  border: 2.5px solid var(--red);
+  background: rgb(255 255 255 / 0.85);
+  color: var(--red);
+  font-family: var(--wide);
+  font-weight: 900;
+  font-size: clamp(10px, 1.2vw, 13px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  rotate: -8deg;
+}
+.more-btn {
+  display: block;
+  margin: clamp(26px, 4vw, 40px) auto 0;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 .pol-img {
   position: relative;
@@ -1072,6 +1144,17 @@ p {
 .paper-card .ticks {
   margin-top: 12px;
 }
+/* the closing "in short" line under the Liberal achievements */
+.xp-takeaway {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--red);
+  background: rgb(227 27 35 / 0.05);
+  font-weight: 600;
+}
+.xp-takeaway b {
+  font-weight: 800;
+}
 .about-note {
   margin-top: 18px;
   padding: 14px 16px;
@@ -1151,11 +1234,44 @@ p {
 
 /* ---------- Skills ---------- */
 
+/* tool groups: each one is as wide as its tiles (--n), and wraps as a whole */
+.sk-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px 24px;
+  margin: 10px 0 44px;
+}
+.sk-group {
+  width: calc(var(--n) * 96px + (var(--n) - 1) * 6px);
+  max-width: 100%;
+}
+.sk-label {
+  margin: 0 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px dashed rgb(17 17 17 / 0.3);
+  font-family: var(--hand);
+  font-weight: 600;
+  font-size: clamp(17px, 1.9vw, 20px);
+  color: var(--red);
+}
 .sk-tools {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 18px 10px;
-  margin: 10px 0 40px;
+  grid-template-columns: repeat(auto-fill, 96px);
+  gap: 16px 6px;
+}
+/* phones: every group full width, 4 tiles a row, left-aligned */
+@media (max-width: 600px) {
+  .sk-groups {
+    justify-content: flex-start;
+    gap: 22px;
+  }
+  .sk-group {
+    width: 100%;
+  }
+  .sk-tools {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .sk-tool {
   display: grid;

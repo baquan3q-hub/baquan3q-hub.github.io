@@ -8,27 +8,68 @@ export type Tool = {
   icon: string // official app icon in public/img/tools/ (square, 128px)
 }
 
-// The first 9 appear in the HELLO block (3 × 3); all appear in the Skills section.
+// All tools, in the order of toolGroups below (Skills section).
 // Icons come from each product's official website or brand mark.
 export const tools: Tool[] = [
+  // Planning & docs
   { name: 'Notion', icon: '/img/tools/notion.webp' },
-  { name: 'Claude Code', icon: '/img/tools/claude.webp' },
+  { name: 'Trello', icon: '/img/tools/trello.svg' },
   { name: 'Google Workspace', icon: '/img/tools/google.webp' },
+  { name: 'Microsoft 365', icon: '/img/tools/microsoft365.webp' },
+  // Analysis & modelling
+  { name: 'Draw.io', icon: '/img/tools/drawio.webp' },
+  { name: 'Visual Paradigm Online', icon: '/img/tools/visualparadigm.webp' },
+  // Design
   { name: 'Figma', icon: '/img/tools/figma.webp' },
   { name: 'Canva', icon: '/img/tools/canva.webp' },
-  { name: 'GitHub', icon: '/img/tools/github.svg' },
-  { name: 'Antigravity IDE', icon: '/img/tools/antigravity.webp' },
-  { name: 'Microsoft 365', icon: '/img/tools/microsoft365.webp' },
-  { name: 'Trello', icon: '/img/tools/trello.svg' },
-  { name: 'Draw.io', icon: '/img/tools/drawio.webp' },
-  { name: 'CapCut', icon: '/img/tools/capcut.webp' },
+  { name: 'Adobe Photoshop', icon: '/img/tools/photoshop.webp' },
+  // AI & Production
+  { name: 'Claude Code', icon: '/img/tools/claude.webp' },
   { name: 'ChatGPT · Codex', icon: '/img/tools/chatgpt.webp' },
-  { name: 'Visual Paradigm Online', icon: '/img/tools/visualparadigm.webp' },
+  { name: 'Antigravity IDE', icon: '/img/tools/antigravity.webp' },
+  { name: 'GitHub', icon: '/img/tools/github.svg' },
   { name: 'Supabase', icon: '/img/tools/supabase.svg' },
   { name: 'Vercel', icon: '/img/tools/vercel.svg' },
+  // Video
+  { name: 'CapCut', icon: '/img/tools/capcut.webp' },
   { name: 'Google Flow (Veo)', icon: '/img/tools/flow.webp' },
-  { name: 'Adobe Photoshop', icon: '/img/tools/photoshop.webp' },
 ]
+
+const pick = (names: string[]) =>
+  names.map((n) => {
+    const tool = tools.find((x) => x.name === n)
+    if (!tool) throw new Error(`Unknown tool: ${n}`)
+    return tool
+  })
+
+/** Skills section: tools grouped so related ones sit side by side.
+ *  Order packs into two rows on desktop: 4 + 2 + 3, then 6 + 2. */
+export const toolGroups: { label: L; tools: Tool[] }[] = [
+  {
+    label: { en: 'Planning & docs', vi: 'Quản lý & tài liệu' },
+    tools: pick(['Notion', 'Trello', 'Google Workspace', 'Microsoft 365']),
+  },
+  { label: { en: 'Analysis & modelling', vi: 'Phân tích & mô hình' }, tools: pick(['Draw.io', 'Visual Paradigm Online']) },
+  { label: { en: 'Design', vi: 'Thiết kế' }, tools: pick(['Figma', 'Canva', 'Adobe Photoshop']) },
+  {
+    label: { en: 'AI & Production', vi: 'AI & Production' },
+    tools: pick(['Claude Code', 'ChatGPT · Codex', 'Antigravity IDE', 'GitHub', 'Supabase', 'Vercel']),
+  },
+  { label: { en: 'Video', vi: 'Video' }, tools: pick(['CapCut', 'Google Flow (Veo)']) },
+]
+
+/** The 3 × 3 tool tiles in the HELLO block (kept in their original order). */
+export const helloTools = pick([
+  'Notion',
+  'Claude Code',
+  'Google Workspace',
+  'Figma',
+  'Canva',
+  'GitHub',
+  'Antigravity IDE',
+  'Microsoft 365',
+  'Trello',
+])
 
 export const hardSkills = {
   en: [
@@ -38,8 +79,10 @@ export const hardSkills = {
     'UML · BPMN · FDD',
     'SQL · API & system integration (Basic)',
     'Wireframes & prototypes',
+    'Human-centred design',
     'Agile / Scrum',
     'Testing & UAT (Basic)',
+    'Training & user onboarding',
     'AI literacy · AI automation · AI workflows',
   ],
   vi: [
@@ -49,8 +92,10 @@ export const hardSkills = {
     'UML · BPMN · FDD',
     'SQL · API & tích hợp hệ thống (cơ bản)',
     'Wireframe & prototype',
+    'Thiết kế lấy con người làm trung tâm (human-centred design)',
     'Agile / Scrum',
     'Kiểm thử & UAT (cơ bản)',
+    'Đào tạo & hướng dẫn người dùng (training · onboarding)',
     'Hiểu biết AI · tự động hoá bằng AI · quy trình AI',
   ],
 }
@@ -67,15 +112,15 @@ export const softSkills: { group: L; text: L }[] = [
   {
     group: { en: 'Thinking', vi: 'Tư duy' },
     text: {
-      en: 'Problem-solving, creativity, open-mindedness, growth mindset, analytical, critical and systems thinking.',
-      vi: 'Giải quyết vấn đề, sáng tạo, cởi mở, tư duy phát triển, tư duy phân tích, phản biện và tư duy hệ thống.',
+      en: 'Product, systems, analytical and creative thinking; a growth mindset and open-mindedness; curiosity and lifelong learning.',
+      vi: 'Tư duy sản phẩm, hệ thống, phân tích, sáng tạo; tư duy phát triển và cởi mở; tò mò và học tập suốt đời.',
     },
   },
   {
     group: { en: 'Attitude', vi: 'Thái độ' },
     text: {
       en: 'Adaptable, flexible, proactive, resilient, disciplined and a quick self-learner.',
-      vi: 'Thích nghi, linh hoạt, chủ động, resilience, kỷ luật và tự học nhanh.',
+      vi: 'Thích nghi, linh hoạt, chủ động, bền bỉ, kỷ luật và tự học nhanh.',
     },
   },
 ]

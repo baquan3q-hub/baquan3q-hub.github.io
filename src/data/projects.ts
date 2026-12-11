@@ -3,6 +3,9 @@
 // context: where the project came from (labels in ui.ts → contexts).
 // ai: leave empty [] to hide the "how I used AI" part.
 // cover: polaroid colours, used when a project has no photos. Photos live in gallery.ts (projectPhotos).
+// start: null = no date shown. status 'wip' = red "in progress" stamp on the polaroid.
+// Empty thinking / ai / outcome lists are hidden in the case-study panel.
+// Learning-design projects (second tab) live in learningProjects.ts.
 
 import type { L } from '../lib/i18n'
 import type { ContextKey } from './ui'
@@ -20,12 +23,14 @@ export type ProjectText = {
 
 export type Project = {
   short: string // name on the polaroid
-  start: string
+  start: string | null
   end: string | null
+  status?: 'wip'
   context: ContextKey
   tags: string[]
   tools: string[]
   link: string
+  extraLinks?: { href: string; label: L }[]
   cover: { bg: string; ink: string }
   text: L<ProjectText>
 }

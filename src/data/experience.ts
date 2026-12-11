@@ -31,5 +31,10 @@ export const experience = [
         'Xây **Docs Hub** cho tài liệu công ty và **theo dõi sản phẩm** (**Notion AI**, **Claude Design System**…): **quản lý backlog** có hệ thống, cùng các **skill tự viết tài liệu và prototype** cho designer.',
       ],
     },
+    // one closing line under the numbered list
+    takeaway: {
+      en: '→ In short: a **hybrid** role: **tech and product thinking**, plus **running operations** and **rolling projects out** in real schools.',
+      vi: '→ Tóm lại: một vai trò **hybrid**, vừa có **tư duy công nghệ – sản phẩm**, vừa **vận hành** và **triển khai thực tế** dự án tại trường học.',
+    },
   },
 ]

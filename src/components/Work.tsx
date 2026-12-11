@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { projects, type Project } from '../data/projects'
+import { learningProjects } from '../data/learningProjects'
 import { tools } from '../data/skills'
 import { projectPhotos } from '../data/gallery'
 import { useLightbox } from '../lib/lightbox'
@@ -26,21 +27,38 @@ function useTag() {
   return (tag: string) => (lang === 'vi' ? (tagNames[tag] ?? tag) : tag)
 }
 
-function Polaroid({ p, n, onOpen }: { p: Project; n: number; onOpen: (el: HTMLButtonElement) => void }) {
+function Polaroid({
+  p,
+  n,
+  hidden,
+  onOpen,
+}: {
+  p: Project
+  n: number
+  hidden?: boolean
+  onOpen: (el: HTMLButtonElement) => void
+}) {
   const { t } = useLang()
   const tag = useTag()
   const cover = projectPhotos[p.short]?.[0]
-  const year = p.end ? p.end.slice(0, 4) : t(ui.work.now)
+  const wip = p.status === 'wip'
+  const year = p.end ? p.end.slice(0, 4) : p.start || wip ? t(ui.work.now) : ''
   return (
     <button
       className="polaroid reveal"
       data-reveal="drop"
+      hidden={hidden}
       style={{ '--tilt': `${tilts[n % tilts.length]}deg` } as React.CSSProperties}
       onClick={(e) => onOpen(e.currentTarget)}
       aria-haspopup="dialog"
-      aria-label={`${p.short}: ${t(ui.work.open)}`}
+      aria-label={`${p.short}${wip ? ` (${t(ui.work.wip)})` : ''}: ${t(ui.work.open)}`}
     >
       <span className="tape" aria-hidden="true" />
+      {wip && (
+        <span className="pol-stamp" aria-hidden="true">
+          {t(ui.work.wip)}
+        </span>
+      )}
       <span
         className={`pol-img ${cover ? 'has-photo' : ''}`}
         style={cover ? undefined : { background: p.cover.bg, color: p.cover.ink }}
@@ -56,7 +74,7 @@ function Polaroid({ p, n, onOpen }: { p: Project; n: number; onOpen: (el: HTMLBu
         )}
       </span>
       <span className="pol-cap">
-        {p.short} · {year}
+        {year ? `${p.short} · ${year}` : p.short}
         <span className="pol-ctx">{t(contexts[p.context])}</span>
       </span>
     </button>
@@ -99,7 +117,7 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
         <h3 id="panel-title" className="panel-title">{x.title}</h3>
         <p className="panel-sub">{x.subtitle}</p>
         <p className="panel-meta">
-          <span>{formatRange(p.start, p.end, lang)}</span>
+          {p.start && <span>{formatRange(p.start, p.end, lang)}</span>}
           <span className="panel-ctx">{t(contexts[p.context])}</span>
           <span>{x.role}</span>
         </p>
@@ -126,12 +144,16 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
         <h4 className="hand-label">{t(ui.work.problem)}</h4>
         <p>{x.goal}</p>
 
-        <h4 className="hand-label">{t(ui.work.thinking)}</h4>
-        <ul className="ticks">
-          {x.thinking.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
+        {x.thinking.length > 0 && (
+          <>
+            <h4 className="hand-label">{t(p.status === 'wip' ? ui.work.doing : ui.work.thinking)}</h4>
+            <ul className="ticks">
+              {x.thinking.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </>
+        )}
 
         {x.ai.length > 0 && (
           <>
@@ -144,12 +166,16 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
           </>
         )}
 
-        <h4 className="hand-label">{t(ui.work.outcome)}</h4>
-        <ul className="ticks ticks-red">
-          {x.outcome.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
+        {x.outcome.length > 0 && (
+          <>
+            <h4 className="hand-label">{t(ui.work.outcome)}</h4>
+            <ul className="ticks ticks-red">
+              {x.outcome.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="panel-foot">
           <div className="tiles">
@@ -167,38 +193,114 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
               {x.linkLabel} ↗
             </a>
           )}
+          {p.extraLinks?.map((l) => (
+            <a key={l.href} className="btn-ink" href={l.href} target="_blank" rel="noreferrer">
+              {t(l.label)} ↗
+            </a>
+          ))}
         </div>
       </div>
     </dialog>
   )
 }
 
+// The two tabs under THE WORK. The first one is open on load.
+const tracks = [
+  { id: 'product', label: ui.work.tabProduct, note: ui.work.note, list: projects },
+  { id: 'learning', label: ui.work.tabLearning, note: ui.work.learningNote, list: learningProjects },
+]
+
+/** Polaroids shown per tab before the "More" button. */
+const LIMIT = 8
+
 export default function Work() {
-  const [open, setOpen] = useState<number | null>(null)
+  const [tab, setTab] = useState(0)
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const [open, setOpen] = useState<{ list: Project[]; n: number } | null>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
   const { t } = useLang()
   const heading = t(ui.heading.work)
+
+  const pick = (k: number) => {
+    setTab(k)
+    document.getElementById(`tab-${tracks[k].id}`)?.focus()
+  }
+  // Left / right arrows move between tabs (standard tablist keys).
+  const onTabKey = (e: React.KeyboardEvent) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+    if (!step) return
+    e.preventDefault()
+    pick((tab + step + tracks.length) % tracks.length)
+  }
+
   return (
     <section className="sec work" id="work" aria-labelledby="work-title">
       <TypeHeading key={heading} id="work-title" text={heading} />
-      <p className="hand-note center">{t(ui.work.note)}</p>
-      <div className="pol-grid">
-        {projects.map((p, n) => (
-          <Polaroid
-            key={p.short}
-            p={p}
-            n={n}
-            onOpen={(el) => {
-              opener.current = el
-              setOpen(n)
-            }}
-          />
+      <div className="work-tabs" role="tablist" aria-label={t(ui.work.tabs)} onKeyDown={onTabKey}>
+        {tracks.map((tr, k) => (
+          <button
+            key={tr.id}
+            id={`tab-${tr.id}`}
+            className="work-tab"
+            role="tab"
+            aria-selected={tab === k}
+            aria-controls={`panel-${tr.id}`}
+            tabIndex={tab === k ? 0 : -1}
+            onClick={() => setTab(k)}
+          >
+            {t(tr.label)}
+          </button>
         ))}
       </div>
+      {/* Both panels stay mounted; the hidden one is picked up by the reveal
+          observer in App.tsx the first time it is shown. */}
+      {tracks.map((tr, k) => {
+        const more = tr.list.length - LIMIT
+        const showAll = expanded[tr.id] || more <= 0
+        return (
+          <div
+            key={tr.id}
+            id={`panel-${tr.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${tr.id}`}
+            hidden={tab !== k}
+          >
+            <p className="hand-note center">{t(tr.note)}</p>
+            <div className="pol-grid">
+              {tr.list.map((p, n) => (
+                <Polaroid
+                  key={p.short}
+                  p={p}
+                  n={n}
+                  hidden={!showAll && n >= LIMIT}
+                  onOpen={(el) => {
+                    opener.current = el
+                    setOpen({ list: tr.list, n })
+                  }}
+                />
+              ))}
+            </div>
+            {!showAll && (
+              <button
+                className="btn-ink more-btn"
+                onClick={() => {
+                  setExpanded((s) => ({ ...s, [tr.id]: true }))
+                  // move focus to the first card that just appeared
+                  requestAnimationFrame(() =>
+                    document.querySelectorAll<HTMLElement>(`#panel-${tr.id} .polaroid`)[LIMIT]?.focus(),
+                  )
+                }}
+              >
+                {t(ui.work.more)} ({more}) ↓
+              </button>
+            )}
+          </div>
+        )
+      })}
       {open !== null && (
         <ProjectPanel
-          p={projects[open]}
-          n={open}
+          p={open.list[open.n]}
+          n={open.n}
           onClose={() => {
             setOpen(null)
             opener.current?.focus() // give focus back to the photo that opened it

@@ -55,6 +55,22 @@ export const projectPhotos: Record<string, Photo[]> = {
     ph('projects/englishgo-2', 1600, 1298),
     ph('projects/englishgo-3', 1600, 1177),
   ],
+
+  // Learning Design tab
+  'Interactive E-Books': [
+    ph('projects/ebook-4', 1600, 909, 'Ba người bạn trên bầu trời'),
+    ph('projects/ebook-3', 1600, 923, 'Ba người bạn trên bầu trời'),
+    ph('projects/ebook-2', 1600, 915, { en: 'Lesson video inside the e-book', vi: 'Video bài học trong ebook' }),
+    ph('projects/ebook-1', 1600, 915, { en: 'Display & sound settings', vi: 'Cài đặt giao diện & âm thanh' }),
+    ph('projects/ebook-7', 1600, 925, 'Hành trình của Hạt Cơm Dẻo'),
+    ph('projects/ebook-6', 1600, 921, { en: '3D room: the digestive system', vi: 'Phòng 3D: ngôi nhà tiêu hoá' }),
+    ph('projects/ebook-8', 1600, 925, { en: 'Guide for pupils and parents', vi: 'Hướng dẫn cho học sinh và bố mẹ' }),
+    ph('projects/ebook-5', 1600, 914, { en: '3D classroom', vi: 'Lớp học 3D' }),
+  ],
+  'Lecture Videos': [
+    ph('projects/lecture-2', 1600, 1000, { en: 'A lecture video, module 2', vi: 'Video bài giảng, mô-đun 2' }),
+  ],
+  'Video Essay': [ph('projects/video-essay-1', 1600, 896, { en: 'A scene from the video', vi: 'Một cảnh trong video' })],
 }
 
 const top10 = 'Top 10 Tuổi Trẻ Startup Award 2026'
