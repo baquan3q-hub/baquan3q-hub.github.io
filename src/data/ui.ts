@@ -84,8 +84,8 @@ export const ui = {
     title: { en: 'Contact', vi: 'Liên hệ' },
     words: { en: ["LET'S TALK", 'CONTACT', "LET'S BUILD"], vi: ['TRÒ CHUYỆN NHÉ', 'LIÊN HỆ', 'CÙNG XÂY DỰNG'] },
     lead: {
-      en: 'Open to **Business Analyst** and **Product** internships & roles — especially in EdTech.',
-      vi: 'Sẵn sàng cho vị trí thực tập và công việc **Business Analyst**, **Product** — nhất là trong lĩnh vực EdTech.',
+      en: 'Open to **Business Analyst** and **Product** internships & roles — especially in **EdTech** and **Software**.',
+      vi: 'Sẵn sàng cho vị trí thực tập và công việc **Business Analyst**, **Product** — nhất là trong lĩnh vực **EdTech** và **phần mềm**.',
     },
   },
 

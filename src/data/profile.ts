@@ -4,8 +4,8 @@
 export const profile = {
   name: 'Bùi Anh Quân',
   signature: 'Bùi Anh Quân',
-  role: 'Business Analyst / Product Owner',
-  label: 'BA / Product Owner', // short label above "PORTFOLIO"
+  role: 'IT Business Analyst / Product Development',
+  label: 'ITBA / Product Development', // short label above "PORTFOLIO"
   year: '2026',
   photo: '/img/portrait-tight.webp', // transparent cut-out, cropped to the person
   face: '/img/face.webp', // square crop of the face, used inside the "O"
@@ -15,13 +15,13 @@ export const profile = {
     en: [
       "Hi, I'm Quân.",
       'Third-year Educational Technology Management student at VNU University of Education.',
-      'Aiming to be a Product Owner / BA Lead in EdTech within 3 years.',
+      'Aiming to be a Product Development / ITBA Lead in EdTech within 3 years.',
       'I turn needs into opportunities and value, rethinking existing ways of working to make them smarter and more creative — and building new processes with a different mindset.',
     ],
     vi: [
       'Chào, mình là Quân.',
       'Sinh viên năm 3 ngành Quản trị Công nghệ Giáo dục, Trường ĐH Giáo dục – ĐHQGHN.',
-      'Mục tiêu: trở thành Product Owner / BA Lead trong lĩnh vực EdTech trong 3 năm tới.',
+      'Mục tiêu: trở thành Product Development / ITBA Lead trong lĩnh vực EdTech trong 3 năm tới.',
       'Mình biến nhu cầu thành cơ hội và giá trị, làm mới những cách làm sẵn có để chúng sáng tạo và thông minh hơn — tạo ra quy trình mới bằng một tư duy khác biệt.',
     ],
   },
@@ -66,6 +66,7 @@ export const profile = {
 
   location: 'Long Biên, Hà Nội',
   email: 'Baquan3q@gmail.com',
+  phone: '0862183901', // shown in Contact as a tel: link
   socials: {
     github: 'https://github.com/baquan3q-hub',
     linkedin: '', // ✏️ paste your LinkedIn URL, e.g. 'https://www.linkedin.com/in/...'
@@ -73,7 +74,7 @@ export const profile = {
 
   // Words that scroll in the black band.
   marquee: {
-    en: ['Bùi Anh Quân', 'Portfolio 2026', 'Business Analyst', 'Product Owner', 'EdTech', 'AI Workflow'],
-    vi: ['Bùi Anh Quân', 'Portfolio 2026', 'Business Analyst', 'Product Owner', 'Công nghệ giáo dục', 'Quy trình AI'],
+    en: ['Bùi Anh Quân', 'Portfolio 2026', 'IT Business Analyst', 'Product Development', 'EdTech', 'AI Workflow'],
+    vi: ['Bùi Anh Quân', 'Portfolio 2026', 'IT Business Analyst', 'Product Development', 'Công nghệ giáo dục', 'Quy trình AI'],
   },
 }
