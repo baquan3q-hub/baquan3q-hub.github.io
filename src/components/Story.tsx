@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import { profile } from '../data/profile'
 import { experience } from '../data/experience'
 import { certificates, prizes, type Award } from '../data/awards'
-import { hardSkills, softSkills, tools } from '../data/skills'
+import { hardSkills, softSkills, toolGroups } from '../data/skills'
 import { experienceGroups } from '../data/gallery'
 import { useLightbox } from '../lib/lightbox'
 import { tornClip } from '../lib/torn'
@@ -82,6 +82,7 @@ export function Experience() {
                 <li key={a}>{rich(a)}</li>
               ))}
             </ol>
+            <p className="xp-takeaway">{rich(t(x.takeaway))}</p>
             <PhotoPile />
           </article>
         ))}
@@ -181,11 +182,25 @@ export function Skills() {
   return (
     <section className="sec" id="skills" aria-labelledby="sk-title">
       <TypeHeading key={heading} id="sk-title" text={heading} />
-      <div className="sk-tools">
-        {tools.map((tool) => (
-          <div key={tool.name} className="sk-tool reveal" data-reveal="pop">
-            <ToolTile tool={tool} big />
-            <span>{tool.name}</span>
+      {/* related tools sit side by side, under a small hand-written label */}
+      <div className="sk-groups">
+        {toolGroups.map((g) => (
+          <div
+            key={g.label.en}
+            className="sk-group"
+            role="group"
+            aria-label={t(g.label)}
+            style={{ '--n': g.tools.length } as React.CSSProperties}
+          >
+            <p className="sk-label">{t(g.label)}</p>
+            <div className="sk-tools">
+              {g.tools.map((tool) => (
+                <div key={tool.name} className="sk-tool reveal" data-reveal="pop">
+                  <ToolTile tool={tool} big />
+                  <span>{tool.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         ))}
       </div>

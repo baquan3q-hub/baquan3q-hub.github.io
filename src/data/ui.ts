@@ -50,6 +50,17 @@ export const ui = {
     outcome: { en: 'outcome ↓', vi: 'kết quả ↓' },
     close: { en: 'Close', vi: 'Đóng' },
     photos: { en: 'Project photos', vi: 'Ảnh dự án' },
+    // the two tabs under THE WORK; the first one is shown by default
+    tabs: { en: 'Project groups', vi: 'Nhóm dự án' },
+    tabProduct: { en: 'Product & BA', vi: 'Sản phẩm & BA' },
+    tabLearning: { en: 'Learning Design', vi: 'Thiết kế học liệu' },
+    learningNote: {
+      en: 'my second path: designing learning materials with ADDIE, multimedia learning, cognitive load and UDL ↓',
+      vi: 'hướng thứ hai của mình: thiết kế học liệu dựa trên ADDIE, học tập đa phương tiện, tải nhận thức và UDL ↓',
+    },
+    more: { en: 'More', vi: 'Xem thêm' }, // shown only when a tab has more than 8 projects
+    wip: { en: 'In progress', vi: 'Đang làm' },
+    doing: { en: 'what I am doing now ↓', vi: 'mình đang làm gì ↓' },
   },
 
   xp: {
@@ -102,6 +113,10 @@ export const contexts = {
   side: { en: 'Side project', vi: 'Dự án cá nhân' },
   probono: { en: 'Pro-bono project', vi: 'Dự án hỗ trợ (phi lợi nhuận)' },
   work: { en: 'Work · Liberal Technology', vi: 'Công việc · Liberal Technology' },
+  team: { en: 'Team project', vi: 'Dự án nhóm' },
+  collab: { en: 'Collaboration · HNUE lecturer', vi: 'Hợp tác · giảng viên ĐHSP Hà Nội' },
+  faculty: { en: 'Research · with a faculty lecturer', vi: 'Nghiên cứu · cùng giảng viên khoa' },
+  build: { en: 'Research & build', vi: 'Nghiên cứu & xây dựng' },
 } satisfies Record<string, L>
 
 export type ContextKey = keyof typeof contexts
@@ -121,4 +136,6 @@ export const tagNames: Record<string, string> = {
   'Video Editing': 'Dựng video',
   'AI Workflow': 'Quy trình AI',
   'User Research': 'Nghiên cứu người dùng',
+  'Instructional Design': 'Thiết kế học liệu',
+  Storyboard: 'Kịch bản học liệu',
 }

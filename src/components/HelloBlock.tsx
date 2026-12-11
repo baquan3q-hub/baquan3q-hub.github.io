@@ -1,5 +1,5 @@
 import { profile } from '../data/profile'
-import { tools } from '../data/skills'
+import { helloTools } from '../data/skills'
 import { experience } from '../data/experience'
 import SelectionFrame from './SelectionFrame'
 import ToolTile from './ToolTile'
@@ -32,7 +32,7 @@ export default function HelloBlock() {
       <div className="hello-right">
         <h3 className="h-md">{t(ui.hello.skills)}</h3>
         <div className="tiles">
-          {tools.slice(0, 9).map((t, i) => (
+          {helloTools.map((t, i) => (
             <ToolTile key={t.name} tool={t} i={i} />
           ))}
         </div>
