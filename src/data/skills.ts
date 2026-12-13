@@ -19,6 +19,7 @@ export const tools: Tool[] = [
   // Analysis & modelling
   { name: 'Draw.io', icon: '/img/tools/drawio.webp' },
   { name: 'Visual Paradigm Online', icon: '/img/tools/visualparadigm.webp' },
+  { name: 'Miro', icon: '/img/tools/miro.svg' },
   // Design
   { name: 'Figma', icon: '/img/tools/figma.webp' },
   { name: 'Canva', icon: '/img/tools/canva.webp' },
@@ -43,13 +44,13 @@ const pick = (names: string[]) =>
   })
 
 /** Skills section: tools grouped so related ones sit side by side.
- *  Order packs into two rows on desktop: 4 + 2 + 3, then 6 + 2. */
+ *  Order packs into two rows on desktop: 4 + 3 + 3, then 6 + 2. */
 export const toolGroups: { label: L; tools: Tool[] }[] = [
   {
     label: { en: 'Planning & docs', vi: 'Quản lý & tài liệu' },
     tools: pick(['Notion', 'Trello', 'Google Workspace', 'Microsoft 365']),
   },
-  { label: { en: 'Analysis & modelling', vi: 'Phân tích & mô hình' }, tools: pick(['Draw.io', 'Visual Paradigm Online']) },
+  { label: { en: 'Analysis & modelling', vi: 'Phân tích & mô hình' }, tools: pick(['Draw.io', 'Visual Paradigm Online', 'Miro']) },
   { label: { en: 'Design', vi: 'Thiết kế' }, tools: pick(['Figma', 'Canva', 'Adobe Photoshop']) },
   {
     label: { en: 'AI & Production', vi: 'AI & Production' },
@@ -68,7 +69,7 @@ export const helloTools = pick([
   'GitHub',
   'Antigravity IDE',
   'Microsoft 365',
-  'Trello',
+  'Miro',
 ])
 
 export const hardSkills = {

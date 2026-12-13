@@ -1239,7 +1239,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 26px 24px;
+  gap: 26px 16px;
   margin: 10px 0 44px;
 }
 .sk-group {
