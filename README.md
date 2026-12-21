@@ -10,7 +10,7 @@ Mọi chữ trên trang nằm trong `src/data/`:
 |---|---|
 | `src/data/profile.ts` | Tên, nhãn trên đầu, đoạn HELLO, About, học vấn, email, GitHub, **LinkedIn**, chữ chạy trên dải đen |
 | `src/data/skills.ts` | Công cụ (tên + icon), hard skills, soft skills |
-| `src/data/projects.ts` | 8 dự án: thời gian (`start`/`end`), nhãn bối cảnh (`context`), vấn đề, cách tư duy, cách dùng AI, kết quả, tag, công cụ, link, màu bìa |
+| `src/data/projects.ts` | 8 dự án ở tab Product & BA: thời gian (`start`/`end`), nhãn bối cảnh (`context`), vấn đề, cách tư duy, cách dùng AI, kết quả, tag, công cụ, link, màu bìa. Trường tùy chọn `parts` đặt nhiều dự án con trong một thẻ (thẻ 08 "3D Product Story - Web & Video": A Day with Quan + City SchoolBus); mỗi dự án con có tên, thời gian, phụ đề, các ý chính, khóa ảnh trong `projectPhotos` và link Web / GitHub / Video. Thẻ có `parts` thì ẩn nút link chính. |
 | `src/data/experience.ts` | Kinh nghiệm làm việc |
 | `src/data/awards.ts` | Giải thưởng và chứng chỉ |
 | `src/data/ui.ts` | Chữ giao diện (menu, tiêu đề mục, ghi chú nhỏ), tên nhãn bối cảnh dự án, bản dịch tag |
@@ -23,6 +23,7 @@ Mọi chữ trên trang nằm trong `src/data/`:
 - `public/img/face.webp`: ảnh vuông khuôn mặt, dùng trong chữ O (tự chuyển sang hiệu ứng mực).
 - **Ảnh dự án, kinh nghiệm, giải thưởng:** khai báo trong `src/data/gallery.ts`. Mỗi ảnh gồm 2 file WebP trong `public/img/<thư mục>/`: `ten.webp` (cạnh dài 1600px, hiện khi phóng to) và `ten-t.webp` (560px, ảnh nhỏ). Thêm ảnh: chép 2 file vào, rồi thêm `ph('<thư mục>/ten', rộng, cao, 'chú thích')` vào đúng nhóm:
   - `projectPhotos['Tên ngắn dự án']`: ảnh đầu tiên làm bìa polaroid, cả dãy hiện trong bảng chi tiết dự án. Dự án không có ảnh thì trang tự làm bìa chữ.
+  - Dự án con (`parts`) dùng khóa riêng, ví dụ `projectPhotos['City SchoolBus']`, ghi ở trường `photos` của dự án con.
   - `experienceGroups`: các nhóm ảnh Liberal Technology (Team, Rewards, Work, Training, Moments); ảnh đầu mỗi nhóm nằm trong chồng ảnh trên thẻ kinh nghiệm.
   - `awardPhotos`: gắn vào giải qua `photos: awardPhotos.ten` trong `awards.ts`. Giải có ảnh sẽ bấm được để xem.
 - Bấm vào ảnh nào cũng mở khung xem ảnh (Lightbox): phím ← →, vuốt trên điện thoại, Esc hoặc bấm ra ngoài để đóng.

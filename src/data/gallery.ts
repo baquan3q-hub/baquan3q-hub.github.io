@@ -17,6 +17,20 @@ export const ph = (path: string, w: number, h: number, caption?: Text): Photo =>
 
 // Keyed by Project.short. The first photo is the polaroid cover.
 export const projectPhotos: Record<string, Photo[]> = {
+  // Card 08: cover + shared strip, then one entry per sub-project (Project.parts[].photos)
+  '3D Product Story - Web & Video': [
+    ph('projects/citybus-01_intro', 1600, 900, { en: 'City SchoolBus — opening flyover', vi: 'City SchoolBus — cảnh mở đầu' }),
+    ph('projects/aday-01_intro', 1600, 900, { en: 'A Day with Quan — intro screen', vi: 'A Day with Quan — màn hình mở đầu' }),
+  ],
+  'City SchoolBus': [
+    ph('projects/citybus-01_intro', 1600, 900, { en: 'Opening flyover', vi: 'Cảnh mở đầu' }),
+    ph('projects/citybus-02_pickup', 1600, 900, { en: 'Boarding at a shared stop', vi: 'Lên xe tại điểm đón chung' }),
+    ph('projects/citybus-08_street_before_after', 1600, 1482, {
+      en: 'Street before / after the Blender kit',
+      vi: 'Cảnh phố trước / sau bộ chi tiết Blender',
+    }),
+    ph('projects/citybus-09_control_panel', 1440, 900, { en: 'Presenter control panel', vi: 'Bảng điều khiển cho người thuyết minh' }),
+  ],
   'A Day with Quan': [
     ph('projects/aday-01_intro', 1600, 900, { en: 'Intro screen', vi: 'Màn hình mở đầu' }),
     ph('projects/aday-02_card_tap', 1600, 900, { en: 'Card tap', vi: 'Quẹt thẻ' }),

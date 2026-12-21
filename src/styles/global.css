@@ -1025,6 +1025,68 @@ p {
   content: '✸';
   color: var(--red);
 }
+/* Sub-projects inside one card (Project.parts): small paper blocks, one column. */
+.parts {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.part {
+  min-width: 0;
+  padding: 16px clamp(14px, 3vw, 20px) 18px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 4px;
+}
+.part-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--ink);
+  font-family: var(--wide);
+  font-weight: 900;
+  font-size: 14px;
+  align-self: center;
+}
+.part-name {
+  font-family: var(--wide);
+  font-stretch: 112%;
+  font-weight: 900;
+  font-size: clamp(17px, 3.4vw, 21px);
+  line-height: 1.05;
+}
+.part-date {
+  color: var(--muted);
+  font-size: 14px;
+}
+.part-sub {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.part .ph-strip {
+  margin-top: 14px;
+}
+.part-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  margin-top: 16px;
+}
+.part-links .btn-ink {
+  padding: 8px 14px;
+  font-size: 14px;
+}
 .panel-foot {
   display: grid;
   gap: 14px;
