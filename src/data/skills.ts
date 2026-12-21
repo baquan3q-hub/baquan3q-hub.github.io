@@ -24,6 +24,9 @@ export const tools: Tool[] = [
   { name: 'Figma', icon: '/img/tools/figma.webp' },
   { name: 'Canva', icon: '/img/tools/canva.webp' },
   { name: 'Adobe Photoshop', icon: '/img/tools/photoshop.webp' },
+  // Collaboration
+  { name: 'Slack', icon: '/img/tools/slack.svg' },
+  { name: 'Linear', icon: '/img/tools/linear.svg' },
   // AI & Production
   { name: 'Claude Code', icon: '/img/tools/claude.webp' },
   { name: 'ChatGPT · Codex', icon: '/img/tools/chatgpt.webp' },
@@ -44,7 +47,7 @@ const pick = (names: string[]) =>
   })
 
 /** Skills section: tools grouped so related ones sit side by side.
- *  Order packs into two rows on desktop: 4 + 3 + 3, then 6 + 2. */
+ *  Order packs into two rows on desktop: 4 + 3 + 3, then 2 + 6 + 2. */
 export const toolGroups: { label: L; tools: Tool[] }[] = [
   {
     label: { en: 'Planning & docs', vi: 'Quản lý & tài liệu' },
@@ -52,6 +55,7 @@ export const toolGroups: { label: L; tools: Tool[] }[] = [
   },
   { label: { en: 'Analysis & modelling', vi: 'Phân tích & mô hình' }, tools: pick(['Draw.io', 'Visual Paradigm Online', 'Miro']) },
   { label: { en: 'Design', vi: 'Thiết kế' }, tools: pick(['Figma', 'Canva', 'Adobe Photoshop']) },
+  { label: { en: 'Collaboration', vi: 'Cộng tác' }, tools: pick(['Slack', 'Linear']) },
   {
     label: { en: 'AI & Production', vi: 'AI & Production' },
     tools: pick(['Claude Code', 'ChatGPT · Codex', 'Antigravity IDE', 'GitHub', 'Supabase', 'Vercel']),

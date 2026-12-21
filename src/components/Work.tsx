@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { projects, type Project } from '../data/projects'
 import { learningProjects } from '../data/learningProjects'
 import { tools } from '../data/skills'
-import { projectPhotos } from '../data/gallery'
+import { projectPhotos, type Photo } from '../data/gallery'
 import { useLightbox } from '../lib/lightbox'
 import ToolTile from './ToolTile'
 import TypeHeading from './TypeHeading'
@@ -19,6 +19,31 @@ function softBreaks(name: string) {
       {part}
     </Fragment>
   ))
+}
+
+/** Row of taped thumbnails; a click opens the lightbox on that photo. */
+function PhotoStrip({ photos }: { photos: Photo[] }) {
+  const { t } = useLang()
+  const openLightbox = useLightbox()
+  if (photos.length === 0) return null
+  return (
+    <div className="ph-strip" role="group" aria-label={t(ui.work.photos)}>
+      {photos.map((ph, k) => {
+        const cap = ph.caption ? t(ph.caption) : ''
+        return (
+          <button
+            key={ph.src}
+            style={{ '--r': `${[-2, 1.5, -1, 2.5][k % 4]}deg` } as React.CSSProperties}
+            onClick={() => openLightbox(photos, k)}
+            aria-label={`${t(ui.lightbox.photo)} ${k + 1} ${t(ui.lightbox.of)} ${photos.length}${cap ? `: ${cap}` : ''}`}
+          >
+            <span className="tape" aria-hidden="true" />
+            <img src={ph.thumb} alt="" width={ph.w} height={ph.h} loading="lazy" decoding="async" />
+          </button>
+        )
+      })}
+    </div>
+  )
 }
 
 /** Tag in the current language (Vietnamese names come from ui.ts → tagNames). */
@@ -96,7 +121,6 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
   const x = p.text[lang]
   const projectTools = tools.filter((tool) => p.tools.includes(tool.name))
   const photos = projectPhotos[p.short] ?? []
-  const openLightbox = useLightbox()
 
   return (
     <dialog
@@ -121,24 +145,7 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
           <span>{x.role}</span>
         </p>
 
-        {photos.length > 0 && (
-          <div className="ph-strip" role="group" aria-label={t(ui.work.photos)}>
-            {photos.map((ph, k) => {
-              const cap = ph.caption ? t(ph.caption) : ''
-              return (
-              <button
-                key={ph.src}
-                style={{ '--r': `${[-2, 1.5, -1, 2.5][k % 4]}deg` } as React.CSSProperties}
-                onClick={() => openLightbox(photos, k)}
-                aria-label={`${t(ui.lightbox.photo)} ${k + 1} ${t(ui.lightbox.of)} ${photos.length}${cap ? `: ${cap}` : ''}`}
-              >
-                <span className="tape" aria-hidden="true" />
-                <img src={ph.thumb} alt="" width={ph.w} height={ph.h} loading="lazy" decoding="async" />
-              </button>
-              )
-            })}
-          </div>
-        )}
+        <PhotoStrip photos={photos} />
 
         <h4 className="hand-label">{t(ui.work.problem)}</h4>
         <p>{x.goal}</p>
@@ -165,6 +172,49 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
           </>
         )}
 
+        {p.parts && (
+          <>
+            <h4 className="hand-label">{t(ui.work.parts)}</h4>
+            <ol className="parts">
+              {p.parts.map((part, k) => {
+                const px = part.text[lang]
+                const links = [
+                  { href: part.links.web, label: ui.work.partWeb },
+                  { href: part.links.git, label: ui.work.partGit },
+                  { href: part.links.video, label: ui.work.partVideo },
+                ].filter((l) => l.href)
+                return (
+                  <li key={part.name} className="part">
+                    <p className="part-head">
+                      <span className="part-num" style={{ background: p.cover.bg, color: p.cover.ink }}>
+                        {k + 1}
+                      </span>
+                      <span className="part-name">{part.name}</span>
+                      <span className="part-date">{formatRange(part.start, part.end, lang)}</span>
+                    </p>
+                    <p className="part-sub">{px.subtitle}</p>
+                    <ul className="ticks">
+                      {px.points.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                    <PhotoStrip photos={projectPhotos[part.photos] ?? []} />
+                    {links.length > 0 && (
+                      <div className="part-links">
+                        {links.map((l) => (
+                          <a key={l.href} className="btn-ink" href={l.href} target="_blank" rel="noreferrer">
+                            {t(l.label)} ↗
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </>
+        )}
+
         {x.outcome.length > 0 && (
           <>
             <h4 className="hand-label">{t(ui.work.outcome)}</h4>
@@ -187,7 +237,7 @@ function ProjectPanel({ p, n, onClose }: { p: Project; n: number; onClose: () =>
               <li key={g}>{tag(g)}</li>
             ))}
           </ul>
-          {p.link && (
+          {p.link && !p.parts && (
             <a className="btn-ink" href={p.link} target="_blank" rel="noreferrer">
               {x.linkLabel} ↗
             </a>

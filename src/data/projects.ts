@@ -33,6 +33,17 @@ export type Project = {
   extraLinks?: { href: string; label: L }[]
   cover: { bg: string; ink: string }
   text: L<ProjectText>
+  /** Optional sub-projects shown inside the panel (each with its own photos and links). */
+  parts?: ProjectPart[]
+}
+
+export type ProjectPart = {
+  name: string
+  start: string
+  end: string | null
+  photos: string // key in projectPhotos (gallery.ts)
+  links: { web?: string; git?: string; video?: string }
+  text: L<{ subtitle: string; points: string[] }>
 }
 
 export const projects: Project[] = [
@@ -421,57 +432,119 @@ export const projects: Project[] = [
     },
   },
   {
-    short: 'A Day with Quan',
+    short: '3D Product Story - Web & Video',
     start: '2026-11',
     end: '2026-12',
     context: 'work',
     tags: ['Strategy', 'Problem Solving', 'Writing', 'Website Design', 'Video Editing'],
-    tools: ['Claude Code', 'GitHub'],
-    link: 'https://liberal-a-day-with-quan.vercel.app',
+    tools: ['Claude Code', 'GitHub', 'Vercel'],
+    link: 'https://ischoolbus-cityschoolbus.vercel.app', // not shown: parts carry the links
     cover: { bg: '#e31b23', ink: '#ffffff' },
     text: {
       en: {
-        title: 'Liberal Technology Booth — "A Day with Quan"',
-        subtitle: 'An interactive booth story for iSchoolBus + SchoolCare',
+        title: 'AI-built 3D web tours & narrated videos for iSchoolBus + SchoolCare',
+        subtitle: 'Two interactive 3D stories: one school day at a booth, and one day of a city-wide school bus service',
         role: 'Product Owner + scriptwriter',
-        goal: 'Booth visitors only stay 1–3 minutes, often arrive half-way through, and the booth is noisy. In that time they need to understand what the two products do, who they are for, and how they connect.',
+        goal: 'People meeting iSchoolBus and SchoolCare for the first time need to see quickly how they work in real life — who does what, who gets notified, and how the parts connect. A feature list does not show that; a short visit or a pitch meeting leaves only a few minutes.',
         thinking: [
-          'Told a story instead of listing features: one school day in 17 steps and 8 chapters. Each step answers three questions: what happens, who gets notified, who acts next.',
-          'Designed for people who arrive mid-way: every step makes sense on its own.',
-          'Designed for booth staff too: a control panel gives them talking points, and if nobody touches it for 60 seconds, the TV plays by itself.',
-          'No over-claiming: every number was checked with the product team, and unconfirmed ones were flagged until they were confirmed.',
+          'Told one day instead of listing features. Every step answers three questions: what happens, who gets notified, who acts next.',
+          'Designed for people who arrive mid-way and for the presenter: a laptop control panel drives the TV, and if nobody touches it for 60 seconds, the TV plays by itself.',
+          'Content with an owner: my manager edited the narration in a Word file without touching code; I merged each change and exported the final record.',
+          'No over-claiming: numbers checked with the product team, optional features always marked optional, and a script scans every build for banned words and names before it goes online.',
         ],
         ai: [
-          'Built the interactive booth and a looping video from one shared script with Claude Code, so a change in the story updated both.',
-          'Set up 40+ automatic checks that click through the control panel and compare it with the TV, so the demo would not break on the day.',
+          'Built with Claude Code from one shared script per project, so the web tour, the narrated MP4 video and the Word script never drift apart.',
+          'Generated street details in Blender with Python, recorded narration with Gemini TTS and checked every line with Whisper speech-to-text.',
+          'Automatic checks before every update (40+ and 36), so the demos do not break on the day.',
         ],
         outcome: [
-          'From script to a live demo; every feedback round had a working version to try.',
-          'Runs smoothly on the booth TV, with automatic checks before each update.',
+          'Two live 3D demos and narrated videos, deployed from GitHub to Vercel.',
+          'Every feedback round had a working version to try, from script to final film.',
         ],
-        linkLabel: 'Open the booth demo',
+        linkLabel: 'Open',
       },
       vi: {
-        title: 'Gian hàng Liberal Technology — “A Day with Quan”',
-        subtitle: 'Câu chuyện tương tác tại gian hàng cho iSchoolBus + SchoolCare',
+        title: 'Web 3D tương tác & video thuyết minh làm cùng AI cho iSchoolBus + SchoolCare',
+        subtitle: 'Hai câu chuyện 3D tương tác: một ngày ở trường tại gian hàng, và một ngày của dịch vụ xe đưa đón học sinh trong đô thị',
         role: 'Product Owner + viết kịch bản',
-        goal: 'Khách ghé gian hàng chỉ dừng 1–3 phút, thường đến giữa chừng, và không gian rất ồn. Trong thời gian đó họ cần hiểu hai sản phẩm làm gì, dành cho ai và kết nối với nhau thế nào.',
+        goal: 'Người lần đầu biết tới iSchoolBus và SchoolCare cần thấy nhanh hai sản phẩm chạy thế nào ngoài đời: ai làm gì, ai được báo, các phần nối với nhau ra sao. Danh sách tính năng không cho thấy điều đó, mà một lần ghé gian hàng hay một buổi gặp chỉ có vài phút.',
         thinking: [
-          'Kể chuyện thay vì liệt kê tính năng: một ngày ở trường gồm 17 bước trong 8 chương. Mỗi bước trả lời 3 câu: chuyện gì xảy ra, ai nhận thông báo, ai hành động tiếp theo.',
-          'Thiết kế cho người đến giữa chừng: bước nào cũng tự hiểu được mà không cần xem từ đầu.',
-          'Thiết kế cho cả nhân viên gian hàng: bảng điều khiển gợi ý ý chính để nói, và nếu 60 giây không ai bấm thì màn hình TV tự chạy.',
-          'Không nói quá: mọi con số đều được đối chiếu với đội sản phẩm, số nào chưa xác nhận thì được đánh dấu cho đến khi xác nhận.',
+          'Kể một ngày thay vì liệt kê tính năng. Mỗi bước trả lời 3 câu: chuyện gì xảy ra, ai được báo, ai làm tiếp.',
+          'Thiết kế cho người đến giữa chừng và cho người thuyết minh: bảng điều khiển trên laptop điều khiển TV, 60 giây không ai bấm thì TV tự chạy.',
+          'Nội dung có người duyệt: sếp sửa lời đọc trong file Word, không cần đọc code; mình đối chiếu từng chỗ sửa và xuất bản ghi nhận cuối.',
+          'Không nói quá: số liệu đối chiếu với đội sản phẩm, tính năng tùy chọn luôn ghi rõ, và một script quét mọi bản build tìm từ cấm và tên riêng trước khi đưa lên mạng.',
         ],
         ai: [
-          'Dùng Claude Code để làm gian hàng tương tác và một video chạy lặp từ cùng một kịch bản, nên sửa câu chuyện một lần là cả hai cùng cập nhật.',
-          'Thiết lập hơn 40 bài kiểm tra tự động bấm thử bảng điều khiển và so với màn hình TV, để bản demo không lỗi vào ngày sự kiện.',
+          'Dùng Claude Code, mỗi dự án đi từ một kịch bản chung, nên web 3D, video MP4 có thuyết minh và file Word kịch bản không lệch nhau.',
+          'Dựng chi tiết phố trong Blender bằng Python, thu giọng bằng Gemini TTS và kiểm từng câu bằng Whisper.',
+          'Kiểm tra tự động trước mỗi lần cập nhật (hơn 40 mục và 36 mục), để bản demo không lỗi vào ngày dùng.',
         ],
         outcome: [
-          'Từ kịch bản đến bản demo chạy thật; vòng góp ý nào cũng có một bản chạy được để thử.',
-          'Chạy mượt trên TV gian hàng, có kiểm tra tự động trước mỗi lần cập nhật.',
+          'Hai bản demo 3D chạy thật và video thuyết minh, đưa lên Vercel từ GitHub.',
+          'Vòng góp ý nào cũng có một bản chạy được để thử, từ kịch bản đến phim cuối.',
         ],
-        linkLabel: 'Mở bản demo gian hàng',
+        linkLabel: 'Mở',
       },
     },
+    parts: [
+      {
+        name: 'A Day with Quan',
+        start: '2026-11',
+        end: '2026-12',
+        photos: 'A Day with Quan',
+        links: {
+          web: 'https://liberal-a-day-with-quan.vercel.app',
+          git: 'https://github.com/baquan3q-hub/liberal-a-day-with-quan',
+          video: 'https://drive.google.com/file/d/1qRERqWqyzMI_okbShnhCEephU1Q2Z8V6/view?usp=sharing',
+        },
+        text: {
+          en: {
+            subtitle: 'An interactive booth story: one school day with iSchoolBus + SchoolCare',
+            points: [
+              'Booth visitors stay only 1–3 minutes, arrive mid-way, and the booth is noisy.',
+              'One school day in 17 steps and 8 chapters; every step makes sense on its own.',
+              'A looping video built from the same script; 40+ automatic checks compare the control panel with the TV.',
+            ],
+          },
+          vi: {
+            subtitle: 'Câu chuyện tương tác tại gian hàng: một ngày ở trường với iSchoolBus + SchoolCare',
+            points: [
+              'Khách ghé gian hàng chỉ dừng 1–3 phút, thường đến giữa chừng, không gian ồn.',
+              'Một ngày ở trường gồm 17 bước trong 8 chương; bước nào cũng tự hiểu được.',
+              'Video chạy lặp dựng từ cùng kịch bản; hơn 40 bài kiểm tra tự động so bảng điều khiển với màn TV.',
+            ],
+          },
+        },
+      },
+      {
+        name: 'City SchoolBus',
+        start: '2026-12',
+        end: '2026-12',
+        photos: 'City SchoolBus',
+        links: {
+          web: 'https://ischoolbus-cityschoolbus.vercel.app',
+          git: 'https://github.com/baquan3q-hub/iSchoolBus_CityBus_Introduce',
+          video: 'https://drive.google.com/file/d/1YthFCH2UCL6sYCRDT3ii8ke6QqT0jJnU/view?usp=sharing',
+        },
+        text: {
+          en: {
+            subtitle: 'One day of a city-wide school bus service, from registration to drop-off',
+            points: [
+              'Many schools, routes and parties: parents, students, bus monitors and drivers, schools, bus operators, the operations centre and the authorities. 24 steps in 6 chapters, 7 roles.',
+              'Five ways to view one map (process, by role, 12 scenarios, 6 setup steps, free explore); viewers can orbit and zoom while the tour keeps playing.',
+              '26 low-poly street models made in Blender with Python; a 5-minute 1080p narrated video with subtitles; first load on a mid-range phone cut from about 43 s to about 12 s by compressing the 3D models.',
+            ],
+          },
+          vi: {
+            subtitle: 'Một ngày của dịch vụ xe đưa đón học sinh trong đô thị, từ đăng ký tới lúc về nhà',
+            points: [
+              'Nhiều trường, nhiều tuyến, nhiều bên: phụ huynh, học sinh, giám sinh và tài xế, nhà trường, nhà xe, trung tâm điều hành, cơ quan quản lý. 24 bước trong 6 chương, 7 vai trò.',
+              '5 cách xem trên một bản đồ (quy trình, theo vai, 12 tình huống, 6 bước thiết lập, khám phá tự do); người xem xoay, phóng camera khi tour vẫn chạy.',
+              '26 mẫu chi tiết phố low-poly dựng trong Blender bằng Python; video thuyết minh 5 phút, 1080p, có phụ đề; thời gian mở trên điện thoại tầm trung giảm từ khoảng 43 giây xuống khoảng 12 giây nhờ nén mô hình 3D.',
+            ],
+          },
+        },
+      },
+    ],
   },
 ]

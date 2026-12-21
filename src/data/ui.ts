@@ -48,6 +48,11 @@ export const ui = {
     thinking: { en: 'how I approached it ↓', vi: 'cách mình tư duy & giải quyết ↓' },
     ai: { en: 'how I used AI ↓', vi: 'mình dùng AI thế nào ↓' },
     outcome: { en: 'outcome ↓', vi: 'kết quả ↓' },
+    // sub-projects inside one card (Project.parts)
+    parts: { en: 'the two projects ↓', vi: 'hai dự án ↓' },
+    partWeb: { en: 'Web', vi: 'Web' },
+    partGit: { en: 'GitHub', vi: 'GitHub' },
+    partVideo: { en: 'Watch video', vi: 'Xem video' },
     close: { en: 'Close', vi: 'Đóng' },
     photos: { en: 'Project photos', vi: 'Ảnh dự án' },
     // the two tabs under THE WORK; the first one is shown by default
