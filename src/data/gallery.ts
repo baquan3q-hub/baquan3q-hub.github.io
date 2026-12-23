@@ -63,6 +63,10 @@ export const projectPhotos: Record<string, Photo[]> = {
   'Truyện mở ra': [
     ph('projects/truyen-1', 1330, 850, 'Kho học liệu số'),
     ph('projects/truyen-2', 1020, 1020, 'Kho học liệu số'),
+    ph('projects/truyen-bao', 1286, 878, {
+      en: 'Article in the Psychology – Education e-Journal, 22 Dec 2026',
+      vi: 'Bài trên Tạp chí điện tử Tâm lý – Giáo dục, 22/12/2026',
+    }),
   ],
   EnglishGo: [
     ph('projects/englishgo-1', 1600, 904),
