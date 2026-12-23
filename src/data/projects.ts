@@ -385,12 +385,18 @@ export const projects: Project[] = [
     tags: ['Research', 'Problem Solving', 'Strategy', 'Website Design', 'Communication'],
     tools: ['Antigravity IDE', 'GitHub'],
     link: 'https://github.com/baquan3q-hub/Khohoclieusotieuhoc',
+    extraLinks: [
+      {
+        href: 'https://tamlygiaoduc.com.vn/ai-ho-tro-sinh-vien-to-chuc-doc-hieu-truyen-lop-4/',
+        label: { en: 'Read the article (Vietnamese)', vi: 'Đọc bài báo' },
+      },
+    ],
     cover: { bg: '#f08bb0', ink: '#111111' },
     text: {
       en: {
         title: 'Truyện mở ra – Điều hay nở hoa',
         subtitle: 'A zero-cost digital library for primary teachers',
-        role: 'BA + builder',
+        role: 'BA + builder · article co-author',
         goal: 'Primary Education students wanted to share ~86 grade-4 reading materials (videos, podcasts, worksheets, scripts). The files were too heavy for free storage, and the budget was 0 VND.',
         thinking: [
           'Before building anything, measured the size of each type of material: videos were most of the weight.',
@@ -403,6 +409,7 @@ export const projects: Project[] = [
           'Built the final site with an AI coding tool, then handed it over to the team.',
         ],
         outcome: [
+          'In the press: co-authored “AI supports students in organising Grade 4 story reading comprehension” in the Psychology – Education e-Journal (22 Dec 2026), drawing on a survey of 66 Primary Education students.',
           'A free-to-run website: 0 VND hosting.',
           '~86 materials organised by lesson and purpose; the team manages the content themselves.',
         ],
@@ -411,7 +418,7 @@ export const projects: Project[] = [
       vi: {
         title: 'Truyện mở ra – Điều hay nở hoa',
         subtitle: 'Kho học liệu số miễn phí cho giáo viên tiểu học',
-        role: 'BA + người xây dựng',
+        role: 'BA + người xây dựng · đồng tác giả bài báo',
         goal: 'Các bạn sinh viên ngành Giáo dục Tiểu học muốn chia sẻ ~86 học liệu đọc lớp 4 (video, podcast, phiếu học tập, kịch bản). Dung lượng quá lớn so với các gói lưu trữ miễn phí, trong khi ngân sách là 0 đồng.',
         thinking: [
           'Trước khi làm gì, đo dung lượng của từng loại học liệu: video chiếm phần lớn.',
@@ -424,6 +431,7 @@ export const projects: Project[] = [
           'Xây website hoàn chỉnh bằng công cụ lập trình AI, rồi bàn giao cho nhóm.',
         ],
         outcome: [
+          'Được lên báo: đồng tác giả bài “AI hỗ trợ sinh viên tổ chức đọc hiểu truyện lớp 4” trên Tạp chí điện tử Tâm lý – Giáo dục (22/12/2026), dựa trên khảo sát 66 sinh viên ngành Giáo dục Tiểu học.',
           'Website vận hành miễn phí: 0 đồng chi phí lưu trữ.',
           '~86 học liệu được sắp xếp theo bài học và mục đích; nhóm tự quản lý nội dung.',
         ],
